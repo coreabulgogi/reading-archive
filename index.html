@@ -111,15 +111,91 @@ html
     }
     .text-link-btn:hover { text-decoration: underline; }
 
-    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 36px; }
+    /* 상단 2x2 통계 + 오른쪽 월간 달력 2단 배치 */
+    .dashboard-top-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 18px;
+      align-items: stretch;
+      margin-bottom: 36px;
+    }
+    .stats-grid-2x2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 14px;
+    }
     .stat-card {
       background: var(--bg-surface); border: 1px solid var(--border-light);
-      border-radius: var(--radius-md); padding: 20px 22px; box-shadow: var(--shadow-sm);
+      border-radius: var(--radius-md); padding: 20px 20px; box-shadow: var(--shadow-sm);
+      display: flex; flex-direction: column; justify-content: space-between;
     }
-    .stat-label { font-size: 13px; color: var(--text-muted); font-weight: 500; margin-bottom: 10px; }
+    .stat-label { font-size: 13px; color: var(--text-muted); font-weight: 500; margin-bottom: 8px; }
     .stat-value { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; color: var(--text-primary); line-height: 1.15; }
     .stat-unit { font-size: 15px; font-weight: 500; color: var(--text-secondary); margin-left: 3px; }
     .stat-foot { margin-top: 8px; font-size: 12px; color: var(--text-muted); }
+
+    /* 월간 독서 달력 */
+    .calendar-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+    }
+    .calendar-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px;
+    }
+    .calendar-title { font-size: 16px; font-weight: 700; color: var(--text-primary); }
+    .calendar-nav { display: flex; align-items: center; gap: 6px; }
+    .cal-nav-btn {
+      border: 1px solid var(--border-light); background: var(--bg-page); color: var(--text-secondary);
+      font-size: 12px; font-weight: 600; padding: 4px 9px; border-radius: 6px; cursor: pointer;
+    }
+    .cal-nav-btn:hover { background: var(--bg-subtle); color: var(--text-primary); }
+    .calendar-weekdays {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px;
+      text-align: center; font-size: 11px; font-weight: 600; color: var(--text-muted); margin-bottom: 6px;
+    }
+    .cal-weekday-sun { color: #B8655A; }
+    .cal-weekday-sat { color: #5D7694; }
+    .calendar-days {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; flex: 1;
+    }
+    .cal-cell {
+      min-height: 58px; border-radius: 8px; padding: 4px 3px;
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+      background: var(--bg-page); border: 1px solid transparent; position: relative;
+    }
+    .cal-cell.empty { background: transparent; border-color: transparent; }
+    .cal-cell.is-today { border-color: var(--accent); background: #FFFDF8; }
+    .cal-cell.has-book { cursor: pointer; background: #F7F2EA; border-color: var(--border-light); transition: transform 0.15s ease, border-color 0.15s ease; }
+    .cal-cell.has-book:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .cal-day-num { font-size: 11px; font-weight: 600; color: var(--text-secondary); line-height: 1.2; margin-bottom: 3px; }
+    .cal-cell.is-today .cal-day-num { color: var(--accent); font-weight: 800; }
+    .cal-cover-wrap { position: relative; display: flex; align-items: center; justify-content: center; }
+    .cal-cover-thumb {
+      width: 24px; height: 35px; object-fit: cover; border-radius: 3px;
+      box-shadow: 0 2px 6px rgba(30, 25, 20, 0.24); display: block;
+    }
+    .cal-multi-badge {
+      position: absolute; right: -6px; bottom: -3px; background: var(--text-primary); color: var(--bg-page);
+      font-size: 9px; font-weight: 700; padding: 1px 4px; border-radius: 999px; line-height: 1.2;
+    }
+    .cal-day-picker {
+      margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border-light);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .cal-day-picker-head { display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; font-weight: 600; color: var(--text-secondary); }
+    .cal-day-picker-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .cal-picker-item {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px;
+      background: var(--bg-page); border: 1px solid var(--border-light); border-radius: 8px;
+      cursor: pointer; font-size: 12.5px; font-weight: 600; color: var(--text-primary);
+    }
+    .cal-picker-item:hover { border-color: var(--accent); }
 
     .panel {
       background: var(--bg-surface); border: 1px solid var(--border-light);
@@ -402,7 +478,7 @@ html
     }
 
     @media (max-width: 900px) {
-      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .dashboard-top-grid { grid-template-columns: 1fr; }
       .reading-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
@@ -412,9 +488,13 @@ html
       .nav-btn { padding: 6px 11px; font-size: 13px; }
       .container { padding: 24px 16px 84px; }
       .page-title { font-size: 22px; }
-      .stats-grid { gap: 10px; }
+      .stats-grid-2x2 { gap: 10px; }
       .stat-card { padding: 16px; }
       .stat-value { font-size: 24px; }
+      .calendar-card { padding: 16px 12px; }
+      .cal-cell { min-height: 50px; padding: 3px 1px; }
+      .cal-cover-thumb { width: 20px; height: 29px; }
+      .cal-day-num { font-size: 10px; }
       .panel { padding: 18px 12px; }
       .bar-chart { gap: 3px; height: 168px; padding: 14px 2px 6px; }
       .bar-label { font-size: 10.5px; padding: 2px; }
@@ -492,10 +572,7 @@ html
 
       function getTodayStr() {
         var d = new Date();
-        var y = d.getFullYear();
-        var m = String(d.getMonth() + 1).padStart(2, "0");
-        var day = String(d.getDate()).padStart(2, "0");
-        return y + "-" + m + "-" + day;
+        return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
       }
 
       function extractPageNumber(item) {
@@ -903,19 +980,189 @@ html
         return h("span", { className: classMap[status] || "badge" }, STATUS_LABELS[status] || status);
       }
 
+      // 월간 독서 달력 (해당 월 1일~말일, 완독일에 책 표지 표시)
+      function MonthlyReadingCalendar(props) {
+        var books = props.books;
+        var currentYear = props.currentYear;
+        var currentMonth = props.currentMonth;
+        var todayDate = props.todayDate;
+        var onSelectBook = props.onSelectBook;
+
+        var viewYearState = useState(currentYear);
+        var viewYear = viewYearState[0];
+        var setViewYear = viewYearState[1];
+
+        var viewMonthState = useState(currentMonth);
+        var viewMonth = viewMonthState[0];
+        var setViewMonth = viewMonthState[1];
+
+        var selectedDayState = useState(null);
+        var selectedDay = selectedDayState[0];
+        var setSelectedDay = selectedDayState[1];
+
+        var firstDayOfWeek = new Date(viewYear, viewMonth - 1, 1).getDay();
+        var daysInMonth = new Date(viewYear, viewMonth, 0).getDate();
+
+        var booksByDay = useMemo(function () {
+          var map = {};
+          books.forEach(function (book) {
+            if (book.status !== BOOK_STATUS.COMPLETED || !book.completedDate) return;
+            var parsed = parseDateParts(book.completedDate);
+            if (parsed && parsed.year === viewYear && parsed.month === viewMonth) {
+              if (!map[parsed.day]) map[parsed.day] = [];
+              map[parsed.day].push(book);
+            }
+          });
+          return map;
+        }, [books, viewYear, viewMonth]);
+
+        var handlePrevMonth = function () {
+          setSelectedDay(null);
+          if (viewMonth === 1) { setViewYear(viewYear - 1); setViewMonth(12); }
+          else { setViewMonth(viewMonth - 1); }
+        };
+
+        var handleNextMonth = function () {
+          setSelectedDay(null);
+          if (viewMonth === 12) { setViewYear(viewYear + 1); setViewMonth(1); }
+          else { setViewMonth(viewMonth + 1); }
+        };
+
+        var handleResetCurrentMonth = function () {
+          setSelectedDay(null);
+          setViewYear(currentYear);
+          setViewMonth(currentMonth);
+        };
+
+        var handleDayClick = function (day, dayBooks) {
+          if (!dayBooks || dayBooks.length === 0) return;
+          if (dayBooks.length === 1) {
+            setSelectedDay(null);
+            onSelectBook(dayBooks[0]);
+          } else {
+            setSelectedDay(function (prev) { return prev === day ? null : day; });
+          }
+        };
+
+        var isCurrentViewingMonth = viewYear === currentYear && viewMonth === currentMonth;
+        var weekdays = ["일", "월", "화", "수", "목", "금", "토"];
+        var leadingEmpties = [];
+        for (var e = 0; e < firstDayOfWeek; e++) leadingEmpties.push(e);
+
+        var dayNumbers = [];
+        for (var d = 1; d <= daysInMonth; d++) dayNumbers.push(d);
+
+        var selectedDayBooks = selectedDay && booksByDay[selectedDay] ? booksByDay[selectedDay] : [];
+
+        return h(
+          "div",
+          { className: "calendar-card", "aria-label": viewYear + "년 " + viewMonth + "월 완독 달력" },
+          h(
+            "div",
+            { className: "calendar-header" },
+            h("h2", { className: "calendar-title" }, viewYear + "년 " + viewMonth + "월 완독 달력"),
+            h(
+              "div",
+              { className: "calendar-nav" },
+              !isCurrentViewingMonth
+                ? h("button", { type: "button", className: "cal-nav-btn", onClick: handleResetCurrentMonth }, "이번 달")
+                : null,
+              h("button", { type: "button", className: "cal-nav-btn", onClick: handlePrevMonth, "aria-label": "이전 달" }, "‹"),
+              h("button", { type: "button", className: "cal-nav-btn", onClick: handleNextMonth, "aria-label": "다음 달" }, "›")
+            )
+          ),
+          h(
+            "div",
+            { className: "calendar-weekdays" },
+            weekdays.map(function (wd, idx) {
+              var cls = idx === 0 ? "cal-weekday-sun" : idx === 6 ? "cal-weekday-sat" : "";
+              return h("span", { key: "wd-" + idx, className: cls }, wd);
+            })
+          ),
+          h(
+            "div",
+            { className: "calendar-days" },
+            leadingEmpties.map(function (idx) {
+              return h("div", { key: "empty-" + idx, className: "cal-cell empty" });
+            }),
+            dayNumbers.map(function (day) {
+              var dayBooks = booksByDay[day] || [];
+              var hasBook = dayBooks.length > 0;
+              var isToday = isCurrentViewingMonth && day === todayDate;
+              var cellClass = "cal-cell" + (hasBook ? " has-book" : "") + (isToday ? " is-today" : "");
+              var firstBook = hasBook ? dayBooks[0] : null;
+
+              if (hasBook) {
+                return h(
+                  "div",
+                  {
+                    key: "day-" + day,
+                    role: "button",
+                    tabIndex: 0,
+                    className: cellClass,
+                    title: dayBooks.map(function (b) { return b.title; }).join(", "),
+                    onClick: function () { handleDayClick(day, dayBooks); },
+                    onKeyDown: function (ev) { handleCardKeyDown(ev, function () { handleDayClick(day, dayBooks); }); },
+                  },
+                  h("span", { className: "cal-day-num" }, day),
+                  h(
+                    "div",
+                    { className: "cal-cover-wrap" },
+                    h("img", {
+                      className: "cal-cover-thumb",
+                      src: firstBook.coverImage,
+                      alt: firstBook.title + " 표지",
+                      onError: function (ev) { handleCoverImgError(ev, firstBook); },
+                    }),
+                    dayBooks.length > 1
+                      ? h("span", { className: "cal-multi-badge" }, "+" + (dayBooks.length - 1))
+                      : null
+                  )
+                );
+              }
+
+              return h(
+                "div",
+                { key: "day-" + day, className: cellClass },
+                h("span", { className: "cal-day-num" }, day)
+              );
+            })
+          ),
+          selectedDayBooks.length > 1
+            ? h(
+                "div",
+                { className: "cal-day-picker" },
+                h(
+                  "div",
+                  { className: "cal-day-picker-head" },
+                  h("span", null, viewMonth + "월 " + selectedDay + "일 완독한 책 (" + selectedDayBooks.length + "권)"),
+                  h("button", { type: "button", className: "cal-nav-btn", onClick: function () { setSelectedDay(null); } }, "닫기")
+                ),
+                h(
+                  "div",
+                  { className: "cal-day-picker-list" },
+                  selectedDayBooks.map(function (b) {
+                    return h(
+                      "button",
+                      { key: b.id, type: "button", className: "cal-picker-item", onClick: function () { onSelectBook(b); } },
+                      h("img", { src: b.coverImage, alt: b.title, style: { width: "22px", height: "32px", objectFit: "cover", borderRadius: "2px" }, onError: function (ev) { handleCoverImgError(ev, b); } }),
+                      h("span", null, b.title)
+                    );
+                  })
+                )
+              )
+            : null
+        );
+      }
+
       function BookDetailModal(props) {
         var book = props.book;
         var onClose = props.onClose;
         var onUpdateBook = props.onUpdateBook;
         var onDeleteBook = props.onDeleteBook;
 
-        var confirmDelState = useState(false);
-        var confirmDelete = confirmDelState[0];
-        var setConfirmDelete = confirmDelState[1];
-
-        var pageInputState = useState("");
-        var pageInput = pageInputState[0];
-        var setPageInput = pageInputState[1];
+        var confirmDelState = useState(false); var confirmDelete = confirmDelState[0]; var setConfirmDelete = confirmDelState[1];
+        var pageInputState = useState(""); var pageInput = pageInputState[0]; var setPageInput = pageInputState[1];
 
         useEffect(function () {
           setConfirmDelete(false);
@@ -979,41 +1226,13 @@ html
                 h(
                   "div",
                   { className: "notion-props" },
-                  h(
-                    "div",
-                    { className: "notion-prop-row" },
-                    h("span", { className: "notion-prop-key" }, "페이지"),
-                    h("span", { className: "notion-prop-val" }, (book.totalPages || 0).toLocaleString() + "쪽")
-                  ),
-                  h(
-                    "div",
-                    { className: "notion-prop-row" },
-                    h("span", { className: "notion-prop-key" }, "판형 / 크기"),
-                    h("span", { className: "notion-prop-val" }, formatDimensions(book.dimensions))
-                  ),
-                  h(
-                    "div",
-                    { className: "notion-prop-row" },
-                    h("span", { className: "notion-prop-key" }, "완독일"),
-                    h("span", { className: "notion-prop-val" }, formatDisplayDate(book.completedDate))
-                  ),
-                  h(
-                    "div",
-                    { className: "notion-prop-row" },
-                    h("span", { className: "notion-prop-key" }, "ISBN"),
-                    h("span", { className: "notion-prop-val" }, book.isbn || "미등록")
-                  )
+                  h("div", { className: "notion-prop-row" }, h("span", { className: "notion-prop-key" }, "페이지"), h("span", { className: "notion-prop-val" }, (book.totalPages || 0).toLocaleString() + "쪽")),
+                  h("div", { className: "notion-prop-row" }, h("span", { className: "notion-prop-key" }, "판형 / 크기"), h("span", { className: "notion-prop-val" }, formatDimensions(book.dimensions))),
+                  h("div", { className: "notion-prop-row" }, h("span", { className: "notion-prop-key" }, "완독일"), h("span", { className: "notion-prop-val" }, formatDisplayDate(book.completedDate))),
+                  h("div", { className: "notion-prop-row" }, h("span", { className: "notion-prop-key" }, "ISBN"), h("span", { className: "notion-prop-val" }, book.isbn || "미등록"))
                 ),
                 book.yes24Link
-                  ? h(
-                      "div",
-                      { style: { marginTop: "12px" } },
-                      h(
-                        "a",
-                        { href: book.yes24Link, target: "_blank", rel: "noopener noreferrer", className: "text-link-btn" },
-                        "예스24에서 책 상세 보기 ↗"
-                      )
-                    )
+                  ? h("div", { style: { marginTop: "12px" } }, h("a", { href: book.yes24Link, target: "_blank", rel: "noopener noreferrer", className: "text-link-btn" }, "예스24에서 책 상세 보기 ↗"))
                   : null,
                 book.status === BOOK_STATUS.READING
                   ? h(
@@ -1035,12 +1254,8 @@ html
                   h(
                     "div",
                     { style: { display: "flex", gap: "8px", flexWrap: "wrap" } },
-                    book.status === BOOK_STATUS.WANT
-                      ? h("button", { type: "button", className: "btn-primary", onClick: handleStartReading }, "읽기 시작")
-                      : null,
-                    book.status !== BOOK_STATUS.COMPLETED
-                      ? h("button", { type: "button", className: "btn-primary", onClick: handleMarkCompleted }, "완독으로 변경")
-                      : null
+                    book.status === BOOK_STATUS.WANT ? h("button", { type: "button", className: "btn-primary", onClick: handleStartReading }, "읽기 시작") : null,
+                    book.status !== BOOK_STATUS.COMPLETED ? h("button", { type: "button", className: "btn-primary", onClick: handleMarkCompleted }, "완독으로 변경") : null
                   ),
                   confirmDelete
                     ? h(
@@ -1505,6 +1720,7 @@ html
         var stats = props.stats;
         var currentYear = props.currentYear;
         var currentMonth = props.currentMonth;
+        var todayDate = props.todayDate;
         var onSelectBook = props.onSelectBook;
         var onGoLibrary = props.onGoLibrary;
 
@@ -1530,14 +1746,28 @@ html
             h("div", null, h("h1", { className: "page-title" }, currentYear + " 독서 기록"), h("p", { className: "page-desc" }, "올해도 차곡차곡 쌓여가는 나만의 독서 아카이브입니다.")),
             h("span", { className: "sample-pill" }, h("span", { className: "sample-dot" }), "등록 도서 " + books.length + "권 기준 자동 계산")
           ),
+
+          // 상단: 왼쪽 2x2 통계 + 오른쪽 해당 월 달력
           h(
             "section",
-            { className: "stats-grid", "aria-label": "상단 독서 통계" },
-            h("div", { className: "stat-card" }, h("div", { className: "stat-label" }, "올해 완독한 책"), h("div", { className: "stat-value" }, stats.completedYearCount, h("span", { className: "stat-unit" }, "권")), h("div", { className: "stat-foot" }, currentYear + "년 기준")),
-            h("div", { className: "stat-card" }, h("div", { className: "stat-label" }, "올해 읽은 총 페이지"), h("div", { className: "stat-value" }, stats.totalPagesThisYear.toLocaleString(), h("span", { className: "stat-unit" }, "쪽")), h("div", { className: "stat-foot" }, "완독 도서 합산")),
-            h("div", { className: "stat-card" }, h("div", { className: "stat-label" }, "이번 달 완독한 책"), h("div", { className: "stat-value" }, stats.completedMonthCount, h("span", { className: "stat-unit" }, "권")), h("div", { className: "stat-foot" }, currentMonth + "월 완독")),
-            h("div", { className: "stat-card" }, h("div", { className: "stat-label" }, "현재 읽고 있는 책"), h("div", { className: "stat-value" }, stats.readingNowCount, h("span", { className: "stat-unit" }, "권")), h("div", { className: "stat-foot" }, "진행 중인 도서"))
+            { className: "dashboard-top-grid", "aria-label": "독서 통계 및 월간 달력" },
+            h(
+              "div",
+              { className: "stats-grid-2x2" },
+              h("div", { className: "stat-card" }, h("div", { className: "stat-label" }, "올해 완독한 책"), h("div", { className: "stat-value" }, stats.completedYearCount, h("span", { className: "stat-unit" }, "권")), h("div", { className: "stat-foot" }, currentYear + "년 기준")),
+              h("div", { className: "stat-card" }, h("div", { className: "stat-label" }, "올해 읽은 총 페이지"), h("div", { className: "stat-value" }, stats.totalPagesThisYear.toLocaleString(), h("span", { className: "stat-unit" }, "쪽")), h("div", { className: "stat-foot" }, "완독 도서 합산")),
+              h("div", { className: "stat-card" }, h("div", { className: "stat-label" }, "이번 달 완독한 책"), h("div", { className: "stat-value" }, stats.completedMonthCount, h("span", { className: "stat-unit" }, "권")), h("div", { className: "stat-foot" }, currentMonth + "월 완독")),
+              h("div", { className: "stat-card" }, h("div", { className: "stat-label" }, "현재 읽고 있는 책"), h("div", { className: "stat-value" }, stats.readingNowCount, h("span", { className: "stat-unit" }, "권")), h("div", { className: "stat-foot" }, "진행 중인 도서"))
+            ),
+            h(MonthlyReadingCalendar, {
+              books: books,
+              currentYear: currentYear,
+              currentMonth: currentMonth,
+              todayDate: todayDate,
+              onSelectBook: onSelectBook,
+            })
           ),
+
           h(
             "section",
             { className: "section" },
@@ -1817,6 +2047,7 @@ html
         var now = useMemo(function () { return new Date(); }, []);
         var currentYear = now.getFullYear();
         var currentMonth = now.getMonth() + 1;
+        var todayDate = now.getDate();
 
         useEffect(function () {
           BookRepository.fetchAllBooks().then(function (data) { setBooks(data); });
@@ -1904,7 +2135,7 @@ html
             { className: "container" },
             activePage === "home"
               ? h(DashboardView, {
-                  books: books, stats: stats, currentYear: currentYear, currentMonth: currentMonth,
+                  books: books, stats: stats, currentYear: currentYear, currentMonth: currentMonth, todayDate: todayDate,
                   onSelectBook: function (b) { setSelectedBookId(b.id); }, onGoLibrary: handleGoLibrary,
                 })
               : h(LibraryView, {
