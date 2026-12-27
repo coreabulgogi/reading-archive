@@ -1,0 +1,2669 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>READING ARCHIVE · 개인 독서 기록</title>
+
+  <!-- 한국어 가독성을 위한 웹폰트 (Pretendard) -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"
+  />
+
+  <!-- React 18 (Babel 제거: 모바일에서도 빠르고 가볍게 즉시 실행) -->
+  <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+
+  <style>
+    :root {
+      --bg-page: #FAF7F2;         /* 따뜻한 아이보리 메인 배경 */
+      --bg-surface: #FFFFFF;      /* 카드 배경 */
+      --bg-subtle: #F3EEE6;       /* 보조 영역 배경 */
+      --bg-hover: #EFE9DF;
+      --border-light: #E8E1D5;
+      --border-strong: #D4C9B8;
+      --text-primary: #1E1D1B;
+      --text-secondary: #5B564E;
+      --text-muted: #8C857B;
+
+      --accent: #8B5A3C;          /* 서재 감성의 따뜻한 테라코타 브라운 */
+      --accent-soft: #F3E9E1;
+
+      --status-completed: #3F624D;
+      --status-completed-bg: #EAF1EC;
+      --status-reading: #9A6324;
+      --status-reading-bg: #F8EFE2;
+      --status-want: #5C5968;
+      --status-want-bg: #EEECF2;
+
+      --shadow-sm: 0 1px 2px rgba(30, 29, 27, 0.04);
+      --shadow-md: 0 8px 24px rgba(30, 29, 27, 0.06);
+      --shadow-book: 0 10px 20px -6px rgba(30, 25, 20, 0.22), 0 2px 6px rgba(30, 25, 20, 0.08);
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --max-width: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    button, input {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    button {
+      -webkit-appearance: none;
+      appearance: none;
+      color: inherit;
+    }
+
+    [role="button"] {
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* 상단 네비게이션 */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .header-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: var(--text-primary);
+      text-align: left;
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--text-primary);
+      color: var(--bg-page);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--bg-subtle);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border-light);
+      flex-shrink: 0;
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 7px 15px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .nav-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-btn.active {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* 메인 컨테이너 */
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 36px 24px 72px;
+    }
+
+    .page-intro {
+      margin-bottom: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .page-title {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .page-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .sample-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .sample-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* 섹션 공통 */
+    .section {
+      margin-bottom: 40px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .section-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .text-link-btn {
+      border: none;
+      background: none;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 2px;
+      white-space: nowrap;
+    }
+
+    .text-link-btn:hover {
+      text-decoration: underline;
+    }
+
+    /* 상단 독서 통계 4칸 */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    .stat-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    .stat-value {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      line-height: 1.15;
+    }
+
+    .stat-unit {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-left: 3px;
+    }
+
+    .stat-foot {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* 월별 독서 통계 막대그래프 */
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .chart-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .chart-hint {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .bar-chart {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 10px;
+      align-items: end;
+      height: 190px;
+      padding: 18px 8px 6px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: flex-end;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+      outline: none;
+    }
+
+    .bar-count {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      min-height: 18px;
+    }
+
+    .bar-col.has-books .bar-count {
+      color: var(--text-secondary);
+    }
+
+    .bar-col.selected .bar-count {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .bar-track {
+      width: 100%;
+      max-width: 34px;
+      height: 118px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      border-radius: 6px;
+      transition: background-color 0.15s ease;
+    }
+
+    .bar-col:hover .bar-track {
+      background-color: var(--bg-subtle);
+    }
+
+    .bar-fill {
+      width: 100%;
+      border-radius: 6px 6px 3px 3px;
+      background: #D8CFC2;
+      transition: all 0.22s ease;
+      min-height: 4px;
+    }
+
+    .bar-col.has-books .bar-fill {
+      background: #B39B84;
+    }
+
+    .bar-col:hover .bar-fill {
+      background: var(--accent);
+      opacity: 0.85;
+    }
+
+    .bar-col.selected .bar-fill {
+      background: var(--accent);
+      opacity: 1;
+      box-shadow: 0 4px 12px rgba(139, 90, 60, 0.28);
+    }
+
+    .bar-label {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+      padding: 2px 6px;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+
+    .bar-col.selected .bar-label {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* 선택된 월 상세 목록 */
+    .month-detail {
+      margin-top: 18px;
+      padding-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .month-detail-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .month-detail-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .month-reset-btn {
+      border: 1px solid var(--border-light);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .month-book-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .mini-book-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px;
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .mini-book-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .mini-cover {
+      width: 48px;
+      height: 72px;
+      border-radius: 4px;
+      object-fit: cover;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.14);
+      flex-shrink: 0;
+    }
+
+    /* 현재 읽고 있는 책 */
+    .reading-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .reading-card {
+      display: flex;
+      gap: 20px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .reading-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .reading-cover {
+      width: 96px;
+      height: 144px;
+      border-radius: 6px;
+      object-fit: cover;
+      box-shadow: var(--shadow-book);
+      flex-shrink: 0;
+    }
+
+    .reading-info {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .reading-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 8px 0 4px;
+      line-height: 1.35;
+    }
+
+    .reading-meta {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .reading-date {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 12px;
+    }
+
+    .progress-wrap {
+      margin-top: 10px;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+    }
+
+    /* 책 표지 중심 그리드 */
+    .book-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(172px, 1fr));
+      gap: 24px 20px;
+    }
+
+    .book-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .book-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+
+    .book-cover-stage {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: var(--bg-page);
+      border-radius: var(--radius-sm);
+      padding: 18px 14px;
+      margin-bottom: 14px;
+    }
+
+    .book-cover-img {
+      width: 100%;
+      max-width: 126px;
+      aspect-ratio: 2 / 3;
+      object-fit: cover;
+      border-radius: 4px;
+      box-shadow: var(--shadow-book);
+      display: block;
+    }
+
+    .book-card-badges {
+      margin-bottom: 8px;
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .book-card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.38;
+      margin-bottom: 4px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .book-card-author {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .book-card-footer {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* 상태 배지 */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.3;
+      width: fit-content;
+    }
+
+    .badge-completed {
+      background: var(--status-completed-bg);
+      color: var(--status-completed);
+    }
+
+    .badge-reading {
+      background: var(--status-reading-bg);
+      color: var(--status-reading);
+    }
+
+    .badge-want {
+      background: var(--status-want-bg);
+      color: var(--status-want);
+    }
+
+    .badge-category {
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+    }
+
+    /* 나의 서재 컨트롤 */
+    .library-controls {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .controls-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .status-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border-light);
+      background: var(--bg-page);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 7px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tab-btn.active {
+      background: var(--text-primary);
+      border-color: var(--text-primary);
+      color: var(--bg-page);
+      font-weight: 600;
+    }
+
+    .tab-count {
+      font-size: 11px;
+      opacity: 0.78;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 220px;
+      max-width: 340px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 9px 34px 9px 36px;
+      font-size: 14px;
+      color: var(--text-primary);
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      background: var(--bg-surface);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .category-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .category-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    .chip-btn {
+      border: none;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .chip-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* 빈 상태 */
+    .empty-state {
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 48px 24px;
+      text-align: center;
+      color: var(--text-secondary);
+    }
+
+    .empty-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .empty-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    /* 도서 상세 모달 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(25, 22, 18, 0.48);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      padding-bottom: calc(16px + env(safe-area-inset-bottom));
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 680px;
+      max-height: 88vh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+      padding: 28px;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-page);
+      color: var(--text-secondary);
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-body {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .modal-cover {
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      border-radius: 6px;
+      box-shadow: var(--shadow-book);
+      display: block;
+    }
+
+    .modal-title {
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.3;
+      margin: 10px 0 6px;
+      padding-right: 32px;
+    }
+
+    .modal-author {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+
+    .notion-props {
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+      padding: 10px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .notion-prop-row {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      font-size: 13px;
+      align-items: center;
+    }
+
+    .notion-prop-key {
+      color: var(--text-muted);
+    }
+
+    .notion-prop-val {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .modal-memo {
+      margin-top: 16px;
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .modal-future-note {
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* 푸터 */
+    .footer {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 20px 24px calc(36px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* 태블릿 및 모바일 반응형 */
+    @media (max-width: 900px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .reading-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .header-inner {
+        padding: 12px 16px;
+      }
+      .brand-sub {
+        display: none;
+      }
+      .brand-title {
+        font-size: 13.5px;
+      }
+      .nav-btn {
+        padding: 6px 11px;
+        font-size: 13px;
+      }
+      .container {
+        padding: 24px 16px 56px;
+      }
+      .page-title {
+        font-size: 22px;
+      }
+      .stats-grid {
+        gap: 10px;
+      }
+      .stat-card {
+        padding: 16px;
+      }
+      .stat-value {
+        font-size: 24px;
+      }
+      .panel {
+        padding: 18px 12px;
+      }
+      .bar-chart {
+        gap: 3px;
+        height: 168px;
+        padding: 14px 2px 6px;
+      }
+      .bar-label {
+        font-size: 10.5px;
+        padding: 2px;
+      }
+      .book-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+      .book-card {
+        padding: 12px;
+      }
+      .book-cover-stage {
+        padding: 12px 10px;
+      }
+      .reading-card {
+        padding: 16px;
+        gap: 14px;
+      }
+      .reading-cover {
+        width: 78px;
+        height: 117px;
+      }
+      .search-box {
+        max-width: 100%;
+        width: 100%;
+      }
+      /* iOS 사파리 입력 시 자동 확대 방지 */
+      .search-input {
+        font-size: 16px;
+      }
+      .modal-card {
+        padding: 22px 18px;
+      }
+      .modal-body {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+      .modal-cover {
+        max-width: 145px;
+        margin: 0 auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 스크립트가 차단된 환경(카톡/아이폰 파일 미리보기 등)에서 안내 문구 표시 -->
+  <div id="root">
+    <div style="max-width:460px;margin:48px auto;padding:24px;font-family:sans-serif;line-height:1.65;color:#1E1D1B;background:#FFFFFF;border:1px solid #E8E1D5;border-radius:14px;">
+      <h2 style="font-size:18px;margin-bottom:8px;">READING ARCHIVE 불러오는 중...</h2>
+      <p id="fallback-desc" style="font-size:14px;color:#5B564E;">
+        화면이 바뀌지 않는다면 카카오톡 파일 미리보기 등 보안 정책으로 스크립트가 차단된 상태입니다.<br /><br />
+        모바일에서 계속 보시려면 무료 웹 호스팅(예: Netlify Drop)에 올린 링크를 <strong>사파리(Safari)</strong>나 <strong>크롬(Chrome)</strong>으로 열어주세요.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      if (!window.React || !window.ReactDOM) {
+        var desc = document.getElementById("fallback-desc");
+        if (desc) {
+          desc.innerHTML =
+            "React 라이브러리를 불러오지 못했습니다. 인터넷 연결을 확인하거나, 카카오톡 파일 전송 대신 웹 주소(https://...)로 열어주세요.";
+        }
+        return;
+      }
+
+      var React = window.React;
+      var ReactDOM = window.ReactDOM;
+      var h = React.createElement;
+      var useState = React.useState;
+      var useMemo = React.useMemo;
+      var useEffect = React.useEffect;
+
+      // =======================================================================
+      // 1. 도메인 상수
+      // =======================================================================
+      var BOOK_STATUS = {
+        COMPLETED: "completed",
+        READING: "reading",
+        WANT: "want",
+      };
+
+      var STATUS_LABELS = {
+        all: "전체 도서",
+        completed: "완독",
+        reading: "읽는 중",
+        want: "읽고 싶은 책",
+      };
+
+      // =======================================================================
+      // 2. 책 표지 SVG 생성기 (외부 이미지 없이 선명한 책 표지 구현)
+      // =======================================================================
+      function createBookCoverDataUrl(opts) {
+        var titleLines = opts.titleLines || [];
+        var line1 = titleLines[0] || "";
+        var line2 = titleLines[1] || "";
+        var author = opts.author || "";
+        var publisher = opts.publisher || "";
+        var bgColor = opts.bgColor;
+        var accentColor = opts.accentColor;
+        var textColor = opts.textColor || "#1F1E1C";
+        var styleType = opts.styleType || "minimal-frame";
+
+        var decorSvg = "";
+        if (styleType === "minimal-frame") {
+          decorSvg =
+            '<rect x="22" y="22" width="196" height="316" fill="none" stroke="' +
+            accentColor +
+            '" stroke-width="1.2" opacity="0.55" />' +
+            '<line x1="38" y1="158" x2="86" y2="158" stroke="' +
+            accentColor +
+            '" stroke-width="2" />';
+        } else if (styleType === "circle-motif") {
+          decorSvg =
+            '<circle cx="120" cy="215" r="54" fill="' +
+            accentColor +
+            '" opacity="0.22" />' +
+            '<circle cx="140" cy="195" r="36" fill="none" stroke="' +
+            accentColor +
+            '" stroke-width="1.4" opacity="0.6" />';
+        } else if (styleType === "split-band") {
+          decorSvg =
+            '<rect x="0" y="228" width="240" height="84" fill="' +
+            accentColor +
+            '" opacity="0.25" />' +
+            '<line x1="28" y1="42" x2="212" y2="42" stroke="' +
+            textColor +
+            '" stroke-width="0.8" opacity="0.3" />';
+        } else {
+          decorSvg =
+            '<rect x="28" y="34" width="6" height="72" fill="' +
+            accentColor +
+            '" />' +
+            '<line x1="28" y1="298" x2="212" y2="298" stroke="' +
+            textColor +
+            '" stroke-width="0.8" opacity="0.25" />';
+        }
+
+        var line2Svg = line2
+          ? '<text x="34" y="114" font-family="sans-serif" font-size="21" font-weight="700" fill="' +
+            textColor +
+            '" letter-spacing="-0.5">' +
+            line2 +
+            "</text>"
+          : "";
+
+        var svg =
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 360" width="240" height="360">' +
+          '<defs><linearGradient id="spine" x1="0" y1="0" x2="1" y2="0">' +
+          '<stop offset="0%" stop-color="#000000" stop-opacity="0.16" />' +
+          '<stop offset="8%" stop-color="#000000" stop-opacity="0.03" />' +
+          '<stop offset="100%" stop-color="#000000" stop-opacity="0" />' +
+          "</linearGradient></defs>" +
+          '<rect width="240" height="360" rx="4" fill="' +
+          bgColor +
+          '" />' +
+          decorSvg +
+          '<text x="34" y="84" font-family="sans-serif" font-size="21" font-weight="700" fill="' +
+          textColor +
+          '" letter-spacing="-0.5">' +
+          line1 +
+          "</text>" +
+          line2Svg +
+          '<text x="34" y="142" font-family="sans-serif" font-size="12.5" font-weight="500" fill="' +
+          textColor +
+          '" opacity="0.72">' +
+          author +
+          " 지음</text>" +
+          '<text x="34" y="324" font-family="sans-serif" font-size="11" font-weight="600" fill="' +
+          textColor +
+          '" opacity="0.62" letter-spacing="0.5">' +
+          publisher +
+          "</text>" +
+          '<rect width="240" height="360" rx="4" fill="url(#spine)" />' +
+          "</svg>";
+
+        return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+      }
+
+      // =======================================================================
+      // 3. [SAMPLE DATA] 가상의 한국어 도서 샘플 데이터 10권
+      // =======================================================================
+      var SAMPLE_BOOKS = [
+        {
+          id: "sample-book-01",
+          isSampleData: true,
+          title: "빛이 머무는 오후의 서점",
+          author: "윤서연",
+          publisher: "새벽달출판",
+          category: "소설",
+          totalPages: 312,
+          currentPage: 312,
+          status: BOOK_STATUS.COMPLETED,
+          startDate: "2026-11-28",
+          completedDate: "2026-12-20",
+          isbn: "979-11-0000-001-1",
+          memo: "오래된 동네 서점을 오가는 사람들의 계절을 담담하게 그려낸 장편 소설.",
+          coverImage: createBookCoverDataUrl({
+            titleLines: ["빛이 머무는", "오후의 서점"],
+            author: "윤서연",
+            publisher: "새벽달출판",
+            bgColor: "#F2E7D8",
+            accentColor: "#9E6240",
+            textColor: "#2B211A",
+            styleType: "minimal-frame",
+          }),
+        },
+        {
+          id: "sample-book-02",
+          isSampleData: true,
+          title: "고요한 문장들의 지도",
+          author: "한도현",
+          publisher: "기록의숲",
+          category: "에세이",
+          totalPages: 248,
+          currentPage: 248,
+          status: BOOK_STATUS.COMPLETED,
+          startDate: "2026-12-01",
+          completedDate: "2026-12-08",
+          isbn: "979-11-0000-002-8",
+          memo: "매일 한 줄씩 모아둔 문장들이 어떻게 삶의 방향이 되는지에 대한 산문집.",
+          coverImage: createBookCoverDataUrl({
+            titleLines: ["고요한 문장들의", "지도"],
+            author: "한도현",
+            publisher: "기록의숲",
+            bgColor: "#2D4739",
+            accentColor: "#C8D5B9",
+            textColor: "#F5F2EB",
+            styleType: "circle-motif",
+          }),
+        },
+        {
+          id: "sample-book-03",
+          isSampleData: true,
+          title: "사유의 여백을 걷다",
+          author: "박지훈",
+          publisher: "아카이브북스",
+          category: "인문",
+          totalPages: 364,
+          currentPage: 364,
+          status: BOOK_STATUS.COMPLETED,
+          startDate: "2026-09-25",
+          completedDate: "2026-10-14",
+          isbn: "979-11-0000-003-5",
+          memo: "바쁜 일상 속에서 스스로 질문하는 힘을 되찾는 인문 에세이.",
+          coverImage: createBookCoverDataUrl({
+            titleLines: ["사유의 여백을", "걷다"],
+            author: "박지훈",
+            publisher: "아카이브북스",
+            bgColor: "#EAE6DF",
+            accentColor: "#46495C",
+            textColor: "#20222A",
+            styleType: "split-band",
+          }),
+        },
+        {
+          id: "sample-book-04",
+          isSampleData: true,
+          title: "작은 습관이 만드는 내일",
+          author: "김민정",
+          publisher: "브런치하우스",
+          category: "자기계발",
+          totalPages: 276,
+          currentPage: 276,
+          status: BOOK_STATUS.COMPLETED,
+          startDate: "2026-07-29",
+          completedDate: "2026-08-19",
+          isbn: "979-11-0000-004-2",
+          memo: "거창한 목표 대신 매일 15분의 루틴을 설계하는 현실적인 방법론.",
+          coverImage: createBookCoverDataUrl({
+            titleLines: ["작은 습관이", "만드는 내일"],
+            author: "김민정",
+            publisher: "브런치하우스",
+            bgColor: "#D96B43",
+            accentColor: "#FFF3E4",
+            textColor: "#FFFDF9",
+            styleType: "editorial-lines",
+          }),
+        },
+        {
+          id: "sample-book-05",
+          isSampleData: true,
+          title: "별과 알고리즘 사이의 질문들",
+          author: "최우진",
+          publisher: "미지과학",
+          category: "과학",
+          totalPages: 410,
+          currentPage: 410,
+          status: BOOK_STATUS.COMPLETED,
+          startDate: "2026-04-20",
+          completedDate: "2026-05-12",
+          isbn: "979-11-0000-005-9",
+          memo: "우주 물리학과 현대 인공지능의 접점을 알기 쉽게 풀어낸 교양 과학서.",
+          coverImage: createBookCoverDataUrl({
+            titleLines: ["별과 알고리즘", "사이의 질문들"],
+            author: "최우진",
+            publisher: "미지과학",
+            bgColor: "#1D283A",
+            accentColor: "#93B7BE",
+            textColor: "#F2F5F8",
+            styleType: "circle-motif",
+          }),
+        },
+        {
+          id: "sample-book-06",
+          isSampleData: true,
+          title: "오래된 도시의 골목 산책",
+          author: "이채원",
+          publisher: "온기출판사",
+          category: "에세이",
+          totalPages: 224,
+          currentPage: 224,
+          status: BOOK_STATUS.COMPLETED,
+          startDate: "2026-02-03",
+          completedDate: "2026-02-18",
+          isbn: "979-11-0000-006-6",
+          memo: "서울과 지방 소도시의 오래된 골목 풍경을 기록한 여행 산문.",
+          coverImage: createBookCoverDataUrl({
+            titleLines: ["오래된 도시의", "골목 산책"],
+            author: "이채원",
+            publisher: "온기출판사",
+            bgColor: "#E8D5B7",
+            accentColor: "#7E5A3B",
+            textColor: "#2C221B",
+            styleType: "split-band",
+          }),
+        },
+        {
+          id: "sample-book-07",
+          isSampleData: true,
+          title: "마음의 건축학",
+          author: "정하늘",
+          publisher: "사유와공간",
+          category: "인문",
+          totalPages: 340,
+          currentPage: 185,
+          status: BOOK_STATUS.READING,
+          startDate: "2026-12-12",
+          completedDate: null,
+          isbn: "979-11-0000-007-3",
+          memo: "우리가 머무는 물리적 공간이 감정에 미치는 영향을 건축학적으로 탐구.",
+          coverImage: createBookCoverDataUrl({
+            titleLines: ["마음의", "건축학"],
+            author: "정하늘",
+            publisher: "사유와공간",
+            bgColor: "#F4F1EA",
+            accentColor: "#8C583A",
+            textColor: "#1F1E1C",
+            styleType: "minimal-frame",
+          }),
+        },
+        {
+          id: "sample-book-08",
+          isSampleData: true,
+          title: "겨울 바다로 가는 기차",
+          author: "송유진",
+          publisher: "문학산책",
+          category: "소설",
+          totalPages: 296,
+          currentPage: 74,
+          status: BOOK_STATUS.READING,
+          startDate: "2026-12-22",
+          completedDate: null,
+          isbn: "979-11-0000-008-0",
+          memo: "연말 기차 여행에서 우연히 만난 두 인물의 짧은 동행을 그린 소설.",
+          coverImage: createBookCoverDataUrl({
+            titleLines: ["겨울 바다로", "가는 기차"],
+            author: "송유진",
+            publisher: "문학산책",
+            bgColor: "#425B70",
+            accentColor: "#E5ECF2",
+            textColor: "#F8FAFC",
+            styleType: "editorial-lines",
+          }),
+        },
+        {
+          id: "sample-book-09",
+          isSampleData: true,
+          title: "단순한 삶의 디자인",
+          author: "강태오",
+          publisher: "스튜디오노트",
+          category: "예술/디자인",
+          totalPages: 260,
+          currentPage: 0,
+          status: BOOK_STATUS.WANT,
+          startDate: null,
+          completedDate: null,
+          isbn: "979-11-0000-009-7",
+          memo: "덜어냄의 미학을 일상과 디지털 도구에 적용하는 디자이너의 노트.",
+          coverImage: createBookCoverDataUrl({
+            titleLines: ["단순한 삶의", "디자인"],
+            author: "강태오",
+            publisher: "스튜디오노트",
+            bgColor: "#DFDBD2",
+            accentColor: "#262626",
+            textColor: "#1C1C1C",
+            styleType: "circle-motif",
+          }),
+        },
+        {
+          id: "sample-book-10",
+          isSampleData: true,
+          title: "시간을 기록하는 기술",
+          author: "오세린",
+          publisher: "아카이브북스",
+          category: "자기계발",
+          totalPages: 304,
+          currentPage: 0,
+          status: BOOK_STATUS.WANT,
+          startDate: null,
+          completedDate: null,
+          isbn: "979-11-0000-010-3",
+          memo: "독서 노트와 개인 아카이브를 오래 지속 가능하게 관리하는 방법.",
+          coverImage: createBookCoverDataUrl({
+            titleLines: ["시간을 기록하는", "기술"],
+            author: "오세린",
+            publisher: "아카이브북스",
+            bgColor: "#6B4F4B",
+            accentColor: "#EED6C4",
+            textColor: "#FAF3EE",
+            styleType: "minimal-frame",
+          }),
+        },
+      ];
+
+      // =======================================================================
+      // 4. 데이터 저장소 레이어 (추후 DB 및 ISBN 검색 확장용)
+      // =======================================================================
+      var BookRepository = {
+        fetchAllBooks: function () {
+          return Promise.resolve(SAMPLE_BOOKS);
+        },
+        // 추후 확장 예정:
+        // createBook: function(book) { ... }
+        // updateBook: function(id, patch) { ... }
+        // deleteBook: function(id) { ... }
+        // searchByISBN: function(isbn) { ... }
+      };
+
+      // =======================================================================
+      // 5. 날짜 & 통계 계산 유틸리티
+      // =======================================================================
+      function parseDateParts(dateStr) {
+        if (!dateStr || typeof dateStr !== "string") return null;
+        var parts = dateStr.split("-");
+        if (parts.length !== 3) return null;
+        var year = Number(parts[0]);
+        var month = Number(parts[1]);
+        var day = Number(parts[2]);
+        if (!year || !month || !day) return null;
+        return { year: year, month: month, day: day };
+      }
+
+      function formatDisplayDate(dateStr) {
+        var parsed = parseDateParts(dateStr);
+        if (!parsed) return "-";
+        var mm = String(parsed.month).padStart(2, "0");
+        var dd = String(parsed.day).padStart(2, "0");
+        return parsed.year + "." + mm + "." + dd;
+      }
+
+      function calculateReadingStats(books, targetYear, targetMonth) {
+        var completedThisYear = [];
+        var completedThisMonth = [];
+        var readingNow = [];
+        var monthlyBuckets = [];
+
+        for (var i = 0; i < 12; i++) {
+          monthlyBuckets.push({
+            month: i + 1,
+            label: i + 1 + "월",
+            books: [],
+            count: 0,
+          });
+        }
+
+        var totalPagesThisYear = 0;
+
+        books.forEach(function (book) {
+          if (book.status === BOOK_STATUS.READING) {
+            readingNow.push(book);
+          }
+
+          if (book.status === BOOK_STATUS.COMPLETED && book.completedDate) {
+            var parsed = parseDateParts(book.completedDate);
+            if (parsed && parsed.year === targetYear) {
+              completedThisYear.push(book);
+              totalPagesThisYear += Number(book.totalPages) || 0;
+
+              var bucket = monthlyBuckets[parsed.month - 1];
+              if (bucket) {
+                bucket.books.push(book);
+                bucket.count += 1;
+              }
+
+              if (parsed.month === targetMonth) {
+                completedThisMonth.push(book);
+              }
+            }
+          }
+        });
+
+        var recentCompleted = books
+          .filter(function (b) {
+            return b.status === BOOK_STATUS.COMPLETED && b.completedDate;
+          })
+          .slice()
+          .sort(function (a, b) {
+            return a.completedDate < b.completedDate ? 1 : -1;
+          });
+
+        var maxMonthlyCount = Math.max.apply(
+          null,
+          [1].concat(
+            monthlyBuckets.map(function (m) {
+              return m.count;
+            })
+          )
+        );
+
+        return {
+          completedYearCount: completedThisYear.length,
+          totalPagesThisYear: totalPagesThisYear,
+          completedMonthCount: completedThisMonth.length,
+          readingNowCount: readingNow.length,
+          readingNow: readingNow,
+          recentCompleted: recentCompleted,
+          monthlyBuckets: monthlyBuckets,
+          maxMonthlyCount: maxMonthlyCount,
+        };
+      }
+
+      function handleCardKeyDown(e, callback) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          callback();
+        }
+      }
+
+      // =======================================================================
+      // 6. UI 컴포넌트
+      // =======================================================================
+      function StatusBadge(props) {
+        var status = props.status;
+        var classMap = {};
+        classMap[BOOK_STATUS.COMPLETED] = "badge badge-completed";
+        classMap[BOOK_STATUS.READING] = "badge badge-reading";
+        classMap[BOOK_STATUS.WANT] = "badge badge-want";
+
+        return h(
+          "span",
+          { className: classMap[status] || "badge" },
+          STATUS_LABELS[status] || status
+        );
+      }
+
+      function BookDetailModal(props) {
+        var book = props.book;
+        var onClose = props.onClose;
+
+        useEffect(
+          function () {
+            if (!book) return;
+            var onKeyDown = function (e) {
+              if (e.key === "Escape") onClose();
+            };
+            window.addEventListener("keydown", onKeyDown);
+            return function () {
+              window.removeEventListener("keydown", onKeyDown);
+            };
+          },
+          [book, onClose]
+        );
+
+        if (!book) return null;
+
+        return h(
+          "div",
+          {
+            className: "modal-backdrop",
+            onClick: onClose,
+            role: "dialog",
+            "aria-modal": "true",
+          },
+          h(
+            "div",
+            {
+              className: "modal-card",
+              onClick: function (e) {
+                e.stopPropagation();
+              },
+            },
+            h(
+              "button",
+              {
+                type: "button",
+                className: "modal-close",
+                onClick: onClose,
+                "aria-label": "닫기",
+              },
+              "✕"
+            ),
+            h(
+              "div",
+              { className: "modal-body" },
+              h("img", {
+                className: "modal-cover",
+                src: book.coverImage,
+                alt: book.title + " 표지",
+              }),
+              h(
+                "div",
+                null,
+                h(
+                  "div",
+                  { style: { display: "flex", gap: "6px", flexWrap: "wrap" } },
+                  h(StatusBadge, { status: book.status }),
+                  h("span", { className: "badge badge-category" }, book.category)
+                ),
+                h("h2", { className: "modal-title" }, book.title),
+                h(
+                  "p",
+                  { className: "modal-author" },
+                  book.author + " · " + book.publisher
+                ),
+                h(
+                  "div",
+                  { className: "notion-props" },
+                  h(
+                    "div",
+                    { className: "notion-prop-row" },
+                    h("span", { className: "notion-prop-key" }, "페이지"),
+                    h(
+                      "span",
+                      { className: "notion-prop-val" },
+                      book.totalPages.toLocaleString() + "쪽"
+                    )
+                  ),
+                  h(
+                    "div",
+                    { className: "notion-prop-row" },
+                    h("span", { className: "notion-prop-key" }, "독서 시작일"),
+                    h(
+                      "span",
+                      { className: "notion-prop-val" },
+                      formatDisplayDate(book.startDate)
+                    )
+                  ),
+                  h(
+                    "div",
+                    { className: "notion-prop-row" },
+                    h("span", { className: "notion-prop-key" }, "완독일"),
+                    h(
+                      "span",
+                      { className: "notion-prop-val" },
+                      formatDisplayDate(book.completedDate)
+                    )
+                  ),
+                  h(
+                    "div",
+                    { className: "notion-prop-row" },
+                    h("span", { className: "notion-prop-key" }, "ISBN"),
+                    h(
+                      "span",
+                      { className: "notion-prop-val" },
+                      book.isbn || "미등록"
+                    )
+                  )
+                ),
+                book.memo ? h("div", { className: "modal-memo" }, book.memo) : null,
+                h(
+                  "p",
+                  { className: "modal-future-note" },
+                  (book.isSampleData ? "※ 화면 확인용 샘플 도서 정보입니다. " : "") +
+                    "추후 수정·삭제 및 ISBN 검색 기능이 연결될 영역입니다."
+                )
+              )
+            )
+          )
+        );
+      }
+
+      // =======================================================================
+      // 7. 메인 화면 (대시보드)
+      // =======================================================================
+      function DashboardView(props) {
+        var books = props.books;
+        var stats = props.stats;
+        var currentYear = props.currentYear;
+        var currentMonth = props.currentMonth;
+        var onSelectBook = props.onSelectBook;
+        var onGoLibrary = props.onGoLibrary;
+
+        var selectedMonthState = useState(null);
+        var selectedMonth = selectedMonthState[0];
+        var setSelectedMonth = selectedMonthState[1];
+
+        var selectedBucket = useMemo(
+          function () {
+            if (!selectedMonth) return null;
+            return (
+              stats.monthlyBuckets.find(function (b) {
+                return b.month === selectedMonth;
+              }) || null
+            );
+          },
+          [selectedMonth, stats.monthlyBuckets]
+        );
+
+        var handleMonthClick = function (month) {
+          setSelectedMonth(function (prev) {
+            return prev === month ? null : month;
+          });
+        };
+
+        return h(
+          "div",
+          null,
+          h(
+            "div",
+            { className: "page-intro" },
+            h(
+              "div",
+              null,
+              h("h1", { className: "page-title" }, currentYear + " 독서 기록"),
+              h(
+                "p",
+                { className: "page-desc" },
+                "올해도 차곡차곡 쌓여가는 나만의 독서 아카이브입니다."
+              )
+            ),
+            h(
+              "span",
+              { className: "sample-pill" },
+              h("span", { className: "sample-dot" }),
+              "샘플 도서 " + books.length + "권 기준 자동 계산"
+            )
+          ),
+
+          // 상단 독서 통계
+          h(
+            "section",
+            { className: "stats-grid", "aria-label": "상단 독서 통계" },
+            h(
+              "div",
+              { className: "stat-card" },
+              h("div", { className: "stat-label" }, "올해 완독한 책"),
+              h(
+                "div",
+                { className: "stat-value" },
+                stats.completedYearCount,
+                h("span", { className: "stat-unit" }, "권")
+              ),
+              h("div", { className: "stat-foot" }, currentYear + "년 기준")
+            ),
+            h(
+              "div",
+              { className: "stat-card" },
+              h("div", { className: "stat-label" }, "올해 읽은 총 페이지"),
+              h(
+                "div",
+                { className: "stat-value" },
+                stats.totalPagesThisYear.toLocaleString(),
+                h("span", { className: "stat-unit" }, "쪽")
+              ),
+              h("div", { className: "stat-foot" }, "완독 도서 합산")
+            ),
+            h(
+              "div",
+              { className: "stat-card" },
+              h("div", { className: "stat-label" }, "이번 달 완독한 책"),
+              h(
+                "div",
+                { className: "stat-value" },
+                stats.completedMonthCount,
+                h("span", { className: "stat-unit" }, "권")
+              ),
+              h("div", { className: "stat-foot" }, currentMonth + "월 완독")
+            ),
+            h(
+              "div",
+              { className: "stat-card" },
+              h("div", { className: "stat-label" }, "현재 읽고 있는 책"),
+              h(
+                "div",
+                { className: "stat-value" },
+                stats.readingNowCount,
+                h("span", { className: "stat-unit" }, "권")
+              ),
+              h("div", { className: "stat-foot" }, "진행 중인 도서")
+            )
+          ),
+
+          // 월별 독서 통계
+          h(
+            "section",
+            { className: "section" },
+            h(
+              "div",
+              { className: "panel" },
+              h(
+                "div",
+                { className: "chart-header" },
+                h(
+                  "div",
+                  null,
+                  h(
+                    "h2",
+                    { className: "section-title" },
+                    currentYear + "년 월별 완독 현황"
+                  ),
+                  h(
+                    "p",
+                    { className: "chart-hint" },
+                    "원하는 월의 막대를 누르면 해당 월에 완독한 책을 바로 확인할 수 있습니다."
+                  )
+                ),
+                h(
+                  "span",
+                  { className: "section-sub" },
+                  "연간 총 " + stats.completedYearCount + "권"
+                )
+              ),
+              h(
+                "div",
+                {
+                  className: "bar-chart",
+                  role: "group",
+                  "aria-label": "1월부터 12월까지 월별 완독 권수",
+                },
+                stats.monthlyBuckets.map(function (bucket) {
+                  var isSelected = selectedMonth === bucket.month;
+                  var hasBooks = bucket.count > 0;
+                  var heightPercent = hasBooks
+                    ? Math.max(
+                        16,
+                        Math.round((bucket.count / stats.maxMonthlyCount) * 100)
+                      )
+                    : 4;
+
+                  return h(
+                    "button",
+                    {
+                      key: bucket.month,
+                      type: "button",
+                      className:
+                        "bar-col" +
+                        (hasBooks ? " has-books" : "") +
+                        (isSelected ? " selected" : ""),
+                      onClick: function () {
+                        handleMonthClick(bucket.month);
+                      },
+                      "aria-pressed": isSelected,
+                      "aria-label": bucket.label + " 완독 " + bucket.count + "권",
+                    },
+                    h(
+                      "span",
+                      { className: "bar-count" },
+                      bucket.count > 0 ? String(bucket.count) : ""
+                    ),
+                    h(
+                      "span",
+                      { className: "bar-track" },
+                      h("span", {
+                        className: "bar-fill",
+                        style: { height: heightPercent + "%" },
+                      })
+                    ),
+                    h("span", { className: "bar-label" }, bucket.label)
+                  );
+                })
+              ),
+              selectedBucket
+                ? h(
+                    "div",
+                    { className: "month-detail" },
+                    h(
+                      "div",
+                      { className: "month-detail-header" },
+                      h(
+                        "span",
+                        { className: "month-detail-title" },
+                        currentYear +
+                          "년 " +
+                          selectedBucket.label +
+                          " 완독 도서 (" +
+                          selectedBucket.count +
+                          "권)"
+                      ),
+                      h(
+                        "button",
+                        {
+                          type: "button",
+                          className: "month-reset-btn",
+                          onClick: function () {
+                            setSelectedMonth(null);
+                          },
+                        },
+                        "선택 해제"
+                      )
+                    ),
+                    selectedBucket.books.length === 0
+                      ? h(
+                          "p",
+                          { className: "section-sub" },
+                          selectedBucket.label + "에는 완독한 책이 없습니다."
+                        )
+                      : h(
+                          "div",
+                          { className: "month-book-list" },
+                          selectedBucket.books.map(function (book) {
+                            return h(
+                              "article",
+                              {
+                                key: book.id,
+                                role: "button",
+                                tabIndex: 0,
+                                className: "mini-book-card",
+                                onClick: function () {
+                                  onSelectBook(book);
+                                },
+                                onKeyDown: function (e) {
+                                  handleCardKeyDown(e, function () {
+                                    onSelectBook(book);
+                                  });
+                                },
+                              },
+                              h("img", {
+                                className: "mini-cover",
+                                src: book.coverImage,
+                                alt: book.title + " 표지",
+                              }),
+                              h(
+                                "div",
+                                { style: { minWidth: 0 } },
+                                h(
+                                  "div",
+                                  {
+                                    className: "book-card-title",
+                                    style: { marginBottom: "2px" },
+                                  },
+                                  book.title
+                                ),
+                                h(
+                                  "div",
+                                  { className: "section-sub" },
+                                  book.author +
+                                    " · " +
+                                    formatDisplayDate(book.completedDate)
+                                )
+                              )
+                            );
+                          })
+                        )
+                  )
+                : null
+            )
+          ),
+
+          // 현재 읽고 있는 책
+          h(
+            "section",
+            { className: "section" },
+            h(
+              "div",
+              { className: "section-header" },
+              h("h2", { className: "section-title" }, "현재 읽고 있는 책"),
+              h(
+                "button",
+                {
+                  type: "button",
+                  className: "text-link-btn",
+                  onClick: function () {
+                    onGoLibrary(BOOK_STATUS.READING);
+                  },
+                },
+                "서재에서 보기 →"
+              )
+            ),
+            stats.readingNow.length === 0
+              ? h(
+                  "div",
+                  { className: "empty-state" },
+                  h(
+                    "p",
+                    { className: "empty-title" },
+                    "현재 읽고 있는 책이 없습니다"
+                  ),
+                  h(
+                    "p",
+                    { className: "empty-desc" },
+                    "읽고 싶은 책 목록에서 새로운 책을 시작해 보세요."
+                  )
+                )
+              : h(
+                  "div",
+                  { className: "reading-grid" },
+                  stats.readingNow.map(function (book) {
+                    var percent =
+                      book.totalPages > 0
+                        ? Math.min(
+                            100,
+                            Math.round(
+                              ((book.currentPage || 0) / book.totalPages) * 100
+                            )
+                          )
+                        : 0;
+                    return h(
+                      "article",
+                      {
+                        key: book.id,
+                        role: "button",
+                        tabIndex: 0,
+                        className: "reading-card",
+                        onClick: function () {
+                          onSelectBook(book);
+                        },
+                        onKeyDown: function (e) {
+                          handleCardKeyDown(e, function () {
+                            onSelectBook(book);
+                          });
+                        },
+                      },
+                      h("img", {
+                        className: "reading-cover",
+                        src: book.coverImage,
+                        alt: book.title + " 표지",
+                      }),
+                      h(
+                        "div",
+                        { className: "reading-info" },
+                        h(
+                          "div",
+                          null,
+                          h("span", { className: "badge badge-reading" }, "읽는 중"),
+                          h("h3", { className: "reading-title" }, book.title),
+                          h(
+                            "p",
+                            { className: "reading-meta" },
+                            book.author + " · " + book.category
+                          )
+                        ),
+                        h(
+                          "div",
+                          null,
+                          h(
+                            "p",
+                            { className: "reading-date" },
+                            "독서 시작일: " + formatDisplayDate(book.startDate)
+                          ),
+                          h(
+                            "div",
+                            { className: "progress-wrap" },
+                            h(
+                              "div",
+                              { className: "progress-top" },
+                              h(
+                                "span",
+                                null,
+                                (book.currentPage || 0) +
+                                  " / " +
+                                  book.totalPages +
+                                  "쪽"
+                              ),
+                              h("span", null, percent + "%")
+                            ),
+                            h(
+                              "div",
+                              { className: "progress-bar" },
+                              h("div", {
+                                className: "progress-fill",
+                                style: { width: percent + "%" },
+                              })
+                            )
+                          )
+                        )
+                      )
+                    );
+                  })
+                )
+          ),
+
+          // 최근 완독한 책
+          h(
+            "section",
+            { className: "section" },
+            h(
+              "div",
+              { className: "section-header" },
+              h("h2", { className: "section-title" }, "최근 완독한 책"),
+              h(
+                "button",
+                {
+                  type: "button",
+                  className: "text-link-btn",
+                  onClick: function () {
+                    onGoLibrary(BOOK_STATUS.COMPLETED);
+                  },
+                },
+                "전체 완독 보기 →"
+              )
+            ),
+            h(
+              "div",
+              { className: "book-grid" },
+              stats.recentCompleted.map(function (book) {
+                return h(
+                  "article",
+                  {
+                    key: book.id,
+                    role: "button",
+                    tabIndex: 0,
+                    className: "book-card",
+                    onClick: function () {
+                      onSelectBook(book);
+                    },
+                    onKeyDown: function (e) {
+                      handleCardKeyDown(e, function () {
+                        onSelectBook(book);
+                      });
+                    },
+                  },
+                  h(
+                    "div",
+                    { className: "book-cover-stage" },
+                    h("img", {
+                      className: "book-cover-img",
+                      src: book.coverImage,
+                      alt: book.title + " 표지",
+                    })
+                  ),
+                  h("h3", { className: "book-card-title" }, book.title),
+                  h("p", { className: "book-card-author" }, book.author),
+                  h(
+                    "div",
+                    { className: "book-card-footer" },
+                    h("span", null, "완독"),
+                    h("span", null, formatDisplayDate(book.completedDate))
+                  )
+                );
+              })
+            )
+          )
+        );
+      }
+
+      // =======================================================================
+      // 8. 나의 서재 화면
+      // =======================================================================
+      function LibraryView(props) {
+        var books = props.books;
+        var initialStatus = props.initialStatus;
+        var onSelectBook = props.onSelectBook;
+
+        var statusState = useState(initialStatus || "all");
+        var statusFilter = statusState[0];
+        var setStatusFilter = statusState[1];
+
+        var categoryState = useState("전체");
+        var categoryFilter = categoryState[0];
+        var setCategoryFilter = categoryState[1];
+
+        var searchState = useState("");
+        var searchQuery = searchState[0];
+        var setSearchQuery = searchState[1];
+
+        useEffect(
+          function () {
+            setStatusFilter(initialStatus || "all");
+          },
+          [initialStatus]
+        );
+
+        var categories = useMemo(
+          function () {
+            var set = {};
+            var list = ["전체"];
+            books.forEach(function (b) {
+              if (b.category && !set[b.category]) {
+                set[b.category] = true;
+                list.push(b.category);
+              }
+            });
+            return list;
+          },
+          [books]
+        );
+
+        var statusCounts = useMemo(
+          function () {
+            return {
+              all: books.length,
+              completed: books.filter(function (b) {
+                return b.status === BOOK_STATUS.COMPLETED;
+              }).length,
+              reading: books.filter(function (b) {
+                return b.status === BOOK_STATUS.READING;
+              }).length,
+              want: books.filter(function (b) {
+                return b.status === BOOK_STATUS.WANT;
+              }).length,
+            };
+          },
+          [books]
+        );
+
+        var filteredBooks = useMemo(
+          function () {
+            var q = searchQuery.trim().toLowerCase();
+            return books.filter(function (book) {
+              var matchStatus =
+                statusFilter === "all" || book.status === statusFilter;
+              var matchCategory =
+                categoryFilter === "전체" || book.category === categoryFilter;
+              var matchQuery =
+                !q ||
+                book.title.toLowerCase().indexOf(q) !== -1 ||
+                book.author.toLowerCase().indexOf(q) !== -1 ||
+                book.publisher.toLowerCase().indexOf(q) !== -1;
+              return matchStatus && matchCategory && matchQuery;
+            });
+          },
+          [books, statusFilter, categoryFilter, searchQuery]
+        );
+
+        var resetFilters = function () {
+          setStatusFilter("all");
+          setCategoryFilter("전체");
+          setSearchQuery("");
+        };
+
+        var statusTabs = [
+          { key: "all", label: "전체 도서", count: statusCounts.all },
+          { key: BOOK_STATUS.COMPLETED, label: "완독", count: statusCounts.completed },
+          { key: BOOK_STATUS.READING, label: "읽는 중", count: statusCounts.reading },
+          { key: BOOK_STATUS.WANT, label: "읽고 싶은 책", count: statusCounts.want },
+        ];
+
+        return h(
+          "div",
+          null,
+          h(
+            "div",
+            { className: "page-intro" },
+            h(
+              "div",
+              null,
+              h("h1", { className: "page-title" }, "나의 서재"),
+              h(
+                "p",
+                { className: "page-desc" },
+                "내가 읽고, 읽고 싶고, 완독한 책들을 한곳에서 모아볼 수 있습니다."
+              )
+            ),
+            h(
+              "span",
+              { className: "section-sub" },
+              "표시 중인 책 " + filteredBooks.length + "권"
+            )
+          ),
+
+          h(
+            "div",
+            { className: "library-controls" },
+            h(
+              "div",
+              { className: "controls-top" },
+              h(
+                "div",
+                {
+                  className: "status-tabs",
+                  role: "tablist",
+                  "aria-label": "도서 상태 필터",
+                },
+                statusTabs.map(function (tab) {
+                  return h(
+                    "button",
+                    {
+                      key: tab.key,
+                      type: "button",
+                      role: "tab",
+                      "aria-selected": statusFilter === tab.key,
+                      className:
+                        "tab-btn" + (statusFilter === tab.key ? " active" : ""),
+                      onClick: function () {
+                        setStatusFilter(tab.key);
+                      },
+                    },
+                    h("span", null, tab.label),
+                    h("span", { className: "tab-count" }, tab.count)
+                  );
+                })
+              ),
+              h(
+                "div",
+                { className: "search-box" },
+                h(
+                  "svg",
+                  {
+                    className: "search-icon",
+                    width: 16,
+                    height: 16,
+                    viewBox: "0 0 24 24",
+                    fill: "none",
+                    stroke: "currentColor",
+                    strokeWidth: 2,
+                    strokeLinecap: "round",
+                    strokeLinejoin: "round",
+                  },
+                  h("circle", { cx: 11, cy: 11, r: 8 }),
+                  h("path", { d: "m21 21-4.3-4.3" })
+                ),
+                h("input", {
+                  type: "text",
+                  className: "search-input",
+                  value: searchQuery,
+                  onChange: function (e) {
+                    setSearchQuery(e.target.value);
+                  },
+                  placeholder: "제목, 저자, 출판사 검색",
+                  "aria-label": "도서 검색",
+                }),
+                searchQuery
+                  ? h(
+                      "button",
+                      {
+                        type: "button",
+                        className: "search-clear",
+                        onClick: function () {
+                          setSearchQuery("");
+                        },
+                        "aria-label": "검색어 지우기",
+                      },
+                      "✕"
+                    )
+                  : null
+              )
+            ),
+            h(
+              "div",
+              { className: "category-row", "aria-label": "카테고리 필터" },
+              h("span", { className: "category-label" }, "카테고리"),
+              categories.map(function (cat) {
+                return h(
+                  "button",
+                  {
+                    key: cat,
+                    type: "button",
+                    className:
+                      "chip-btn" + (categoryFilter === cat ? " active" : ""),
+                    onClick: function () {
+                      setCategoryFilter(cat);
+                    },
+                  },
+                  cat
+                );
+              })
+            )
+          ),
+
+          filteredBooks.length === 0
+            ? h(
+                "div",
+                { className: "empty-state" },
+                h(
+                  "p",
+                  { className: "empty-title" },
+                  "조건에 맞는 도서가 없습니다"
+                ),
+                h(
+                  "p",
+                  { className: "empty-desc" },
+                  "검색어나 필터 조건을 변경해 보세요."
+                ),
+                h(
+                  "button",
+                  {
+                    type: "button",
+                    className: "btn-outline",
+                    onClick: resetFilters,
+                  },
+                  "필터 초기화"
+                )
+              )
+            : h(
+                "div",
+                { className: "book-grid" },
+                filteredBooks.map(function (book) {
+                  var dateInfo =
+                    book.status === BOOK_STATUS.COMPLETED
+                      ? formatDisplayDate(book.completedDate)
+                      : book.status === BOOK_STATUS.READING
+                      ? formatDisplayDate(book.startDate) + " 시작"
+                      : book.totalPages + "쪽";
+
+                  return h(
+                    "article",
+                    {
+                      key: book.id,
+                      role: "button",
+                      tabIndex: 0,
+                      className: "book-card",
+                      onClick: function () {
+                        onSelectBook(book);
+                      },
+                      onKeyDown: function (e) {
+                        handleCardKeyDown(e, function () {
+                          onSelectBook(book);
+                        });
+                      },
+                    },
+                    h(
+                      "div",
+                      { className: "book-cover-stage" },
+                      h("img", {
+                        className: "book-cover-img",
+                        src: book.coverImage,
+                        alt: book.title + " 표지",
+                      })
+                    ),
+                    h(
+                      "div",
+                      { className: "book-card-badges" },
+                      h(StatusBadge, { status: book.status }),
+                      h(
+                        "span",
+                        { className: "badge badge-category" },
+                        book.category
+                      )
+                    ),
+                    h("h3", { className: "book-card-title" }, book.title),
+                    h(
+                      "p",
+                      { className: "book-card-author" },
+                      book.author + " · " + book.publisher
+                    ),
+                    h(
+                      "div",
+                      { className: "book-card-footer" },
+                      h("span", null, book.totalPages + "쪽"),
+                      h("span", null, dateInfo)
+                    )
+                  );
+                })
+              )
+        );
+      }
+
+      // =======================================================================
+      // 9. 최상위 App 컴포넌트
+      // =======================================================================
+      function App() {
+        var pageState = useState("home");
+        var activePage = pageState[0];
+        var setActivePage = pageState[1];
+
+        var libStatusState = useState("all");
+        var libraryInitialStatus = libStatusState[0];
+        var setLibraryInitialStatus = libStatusState[1];
+
+        var booksState = useState([]);
+        var books = booksState[0];
+        var setBooks = booksState[1];
+
+        var selectedBookState = useState(null);
+        var selectedBook = selectedBookState[0];
+        var setSelectedBook = selectedBookState[1];
+
+        var now = useMemo(function () {
+          return new Date();
+        }, []);
+        var currentYear = now.getFullYear();
+        var currentMonth = now.getMonth() + 1;
+
+        useEffect(function () {
+          BookRepository.fetchAllBooks().then(function (data) {
+            setBooks(data);
+          });
+        }, []);
+
+        var stats = useMemo(
+          function () {
+            return calculateReadingStats(books, currentYear, currentMonth);
+          },
+          [books, currentYear, currentMonth]
+        );
+
+        var handleGoLibrary = function (status) {
+          setLibraryInitialStatus(status || "all");
+          setActivePage("library");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+
+        var handleGoHome = function () {
+          setActivePage("home");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+
+        return h(
+          "div",
+          null,
+          h(
+            "header",
+            { className: "header" },
+            h(
+              "div",
+              { className: "header-inner" },
+              h(
+                "button",
+                {
+                  type: "button",
+                  className: "brand",
+                  onClick: handleGoHome,
+                },
+                h(
+                  "span",
+                  { className: "brand-icon", "aria-hidden": "true" },
+                  h(
+                    "svg",
+                    {
+                      width: 17,
+                      height: 17,
+                      viewBox: "0 0 24 24",
+                      fill: "none",
+                      stroke: "currentColor",
+                      strokeWidth: 2,
+                      strokeLinecap: "round",
+                      strokeLinejoin: "round",
+                    },
+                    h("path", {
+                      d: "M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20",
+                    })
+                  )
+                ),
+                h(
+                  "span",
+                  { className: "brand-text" },
+                  h("span", { className: "brand-title" }, "READING ARCHIVE"),
+                  h("span", { className: "brand-sub" }, "개인 독서 기록 서재")
+                )
+              ),
+              h(
+                "nav",
+                { className: "nav", "aria-label": "주 메뉴" },
+                h(
+                  "button",
+                  {
+                    type: "button",
+                    className:
+                      "nav-btn" + (activePage === "home" ? " active" : ""),
+                    onClick: handleGoHome,
+                  },
+                  "홈"
+                ),
+                h(
+                  "button",
+                  {
+                    type: "button",
+                    className:
+                      "nav-btn" + (activePage === "library" ? " active" : ""),
+                    onClick: function () {
+                      handleGoLibrary("all");
+                    },
+                  },
+                  "나의 서재"
+                )
+              )
+            )
+          ),
+          h(
+            "main",
+            { className: "container" },
+            activePage === "home"
+              ? h(DashboardView, {
+                  books: books,
+                  stats: stats,
+                  currentYear: currentYear,
+                  currentMonth: currentMonth,
+                  onSelectBook: setSelectedBook,
+                  onGoLibrary: handleGoLibrary,
+                })
+              : h(LibraryView, {
+                  books: books,
+                  initialStatus: libraryInitialStatus,
+                  onSelectBook: setSelectedBook,
+                })
+          ),
+          h(
+            "footer",
+            { className: "footer" },
+            h("span", null, "READING ARCHIVE · 나만의 개인 독서 아카이브"),
+            h(
+              "span",
+              null,
+              "샘플 데이터 기반 동작 중 · 추후 DB 및 ISBN 검색 확장 가능"
+            )
+          ),
+          h(BookDetailModal, {
+            book: selectedBook,
+            onClose: function () {
+              setSelectedBook(null);
+            },
+          })
+        );
+      }
+
+      var rootEl = document.getElementById("root");
+      if (ReactDOM.createRoot) {
+        ReactDOM.createRoot(rootEl).render(h(App));
+      } else {
+        ReactDOM.render(h(App), rootEl);
+      }
+    })();
+  </script>
+</body>
+</html>
