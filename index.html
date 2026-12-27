@@ -191,7 +191,7 @@
     }
 
     .page-intro {
-      margin-bottom: 28px;
+      margin-bottom: 24px;
       display: flex;
       flex-wrap: wrap;
       align-items: flex-end;
@@ -583,6 +583,228 @@
       border-radius: 999px;
     }
 
+    /* =====================================================================
+       나의 서재 - 겉표지 1/3씩 포갠 연간 완독 책장 (Bookshelf) 스타일
+       ===================================================================== */
+    .bookshelf-card {
+      background: linear-gradient(180deg, #FDFBF7 0%, #F7F2E8 100%);
+      border: 1px solid var(--border-light);
+      border-radius: 20px;
+      padding: 28px 28px 24px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .shelf-summary-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #6B6153;
+    }
+
+    .shelf-headline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px 24px;
+      margin-bottom: 22px;
+    }
+
+    .shelf-big-count {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+      position: relative;
+    }
+
+    .shelf-count-num {
+      font-size: 46px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      background: linear-gradient(to top, #F6DC6B 28%, transparent 28%);
+      padding: 0 4px 2px;
+      border-radius: 4px;
+    }
+
+    .shelf-count-unit {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .shelf-headline-copy {
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .shelf-headline-copy strong {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    /* 나무/베이지 책장 프레임 */
+    .shelf-cabinet {
+      background: #D9D0BE;
+      border-radius: 10px;
+      padding: 12px 12px 10px;
+      box-shadow:
+        inset 0 2px 5px rgba(255, 255, 255, 0.55),
+        inset 0 -3px 6px rgba(95, 82, 62, 0.16),
+        0 10px 24px rgba(60, 50, 38, 0.08);
+      border: 1px solid #C8BDA8;
+    }
+
+    .shelf-tier {
+      position: relative;
+      background: linear-gradient(180deg, #CFC5B2 0%, #E7E0D2 26%, #EDE7DA 100%);
+      box-shadow: inset 0 10px 18px -6px rgba(70, 58, 42, 0.2);
+      border-radius: 4px 4px 0 0;
+      padding: 26px 20px 0;
+      min-height: 215px;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .shelf-tier-wrap + .shelf-tier-wrap {
+      margin-top: 2px;
+    }
+
+    .shelf-row-items {
+      display: flex;
+      align-items: flex-end;
+      width: 100%;
+      flex-wrap: nowrap;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* 책장 선반 판자 */
+    .shelf-plank {
+      height: 16px;
+      background: linear-gradient(180deg, #F0EAE0 0%, #D8CEBC 45%, #C6BA9F 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.7);
+      border-bottom: 1px solid #B6AA92;
+      box-shadow: 0 5px 10px rgba(65, 52, 36, 0.16);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 6px;
+    }
+
+    .shelf-plank:last-child {
+      margin-bottom: 0;
+    }
+
+    .shelf-plaque {
+      background: #F4EFE6;
+      border: 1px solid #C8BDA8;
+      color: #6B6050;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 4px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      letter-spacing: 0.02em;
+    }
+
+    /* 1/3씩 포개어 진열되는 실제 표지 카드 */
+    .shelf-overlap-book {
+      position: relative;
+      cursor: pointer;
+      flex-shrink: 0;
+      transform-origin: bottom center;
+      transition: transform 0.22s ease, filter 0.22s ease;
+    }
+
+    .shelf-overlap-book:hover,
+    .shelf-overlap-book:focus-visible {
+      transform: translateY(-10px) scale(1.03);
+      z-index: 30 !important;
+      outline: none;
+    }
+
+    .shelf-overlap-img {
+      display: block;
+      object-fit: cover;
+      border-radius: 4px 4px 2px 2px;
+      border: 1px solid rgba(30, 24, 18, 0.12);
+      box-shadow:
+        -6px 2px 12px rgba(28, 22, 16, 0.24),
+        0 2px 5px rgba(0, 0, 0, 0.14);
+      background: #FFFFFF;
+    }
+
+    /* 연도 북엔드 소품 */
+    .shelf-bookend {
+      margin-left: auto;
+      padding-left: 12px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: flex-end;
+      position: relative;
+      z-index: 25;
+    }
+
+    .bookend-body {
+      width: 40px;
+      height: 112px;
+      border-radius: 20px 20px 2px 2px;
+      background: linear-gradient(90deg, #9F937E 0%, #BEB39E 45%, #8E826E 100%);
+      box-shadow:
+        inset 1px 1px 3px rgba(255, 255, 255, 0.45),
+        2px 2px 6px rgba(40, 32, 22, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 8px;
+    }
+
+    .bookend-tag {
+      background: linear-gradient(180deg, #EFE3B8 0%, #CBB36C 100%);
+      color: #4A3D1D;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 6px 4px;
+      border-radius: 4px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(120, 95, 38, 0.35);
+      letter-spacing: -0.02em;
+    }
+
+    .shelf-footer-caption {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .shelf-footer-caption strong {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    .shelf-empty-box {
+      padding: 44px 16px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 14px;
+      width: 100%;
+    }
+
     /* 책 표지 중심 그리드 */
     .book-grid {
       display: grid;
@@ -928,6 +1150,7 @@
     .modal-cover {
       width: 100%;
       aspect-ratio: 2 / 3;
+      object-fit: cover;
       border-radius: 6px;
       box-shadow: var(--shadow-book);
       display: block;
@@ -1054,6 +1277,40 @@
         font-size: 10.5px;
         padding: 2px;
       }
+
+      /* 모바일 책장 크기 최적화 */
+      .bookshelf-card {
+        padding: 20px 14px 18px;
+        border-radius: 16px;
+      }
+      .shelf-count-num {
+        font-size: 38px;
+      }
+      .shelf-count-unit {
+        font-size: 16px;
+      }
+      .shelf-headline-copy {
+        font-size: 14px;
+      }
+      .shelf-cabinet {
+        padding: 8px 8px 8px;
+      }
+      .shelf-tier {
+        padding: 18px 10px 0;
+        min-height: 162px;
+      }
+      .shelf-bookend {
+        padding-left: 8px;
+      }
+      .bookend-body {
+        width: 28px;
+        height: 84px;
+      }
+      .bookend-tag {
+        font-size: 9px;
+        padding: 5px 2px;
+      }
+
       .book-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 12px;
@@ -1076,7 +1333,6 @@
         max-width: 100%;
         width: 100%;
       }
-      /* iOS 사파리 입력 시 자동 확대 방지 */
       .search-input {
         font-size: 16px;
       }
@@ -1101,7 +1357,7 @@
       <h2 style="font-size:18px;margin-bottom:8px;">READING ARCHIVE 불러오는 중...</h2>
       <p id="fallback-desc" style="font-size:14px;color:#5B564E;">
         화면이 바뀌지 않는다면 카카오톡 파일 미리보기 등 보안 정책으로 스크립트가 차단된 상태입니다.<br /><br />
-        모바일에서 계속 보시려면 무료 웹 호스팅(예: Netlify Drop)에 올린 링크를 <strong>사파리(Safari)</strong>나 <strong>크롬(Chrome)</strong>으로 열어주세요.
+        모바일에서는 GitHub Pages 또는 Netlify로 만든 웹 주소를 <strong>사파리(Safari)</strong>나 <strong>크롬(Chrome)</strong>으로 열어주세요.
       </p>
     </div>
   </div>
@@ -1112,7 +1368,7 @@
         var desc = document.getElementById("fallback-desc");
         if (desc) {
           desc.innerHTML =
-            "React 라이브러리를 불러오지 못했습니다. 인터넷 연결을 확인하거나, 카카오톡 파일 전송 대신 웹 주소(https://...)로 열어주세요.";
+            "React 라이브러리를 불러오지 못했습니다. 인터넷 연결을 확인하거나 웹 주소(https://...)로 열어주세요.";
         }
         return;
       }
@@ -1141,9 +1397,9 @@
       };
 
       // =======================================================================
-      // 2. 책 표지 SVG 생성기 (외부 이미지 없이 선명한 책 표지 구현)
+      // 2. 대체용 SVG 표지 생성기 (서점 이미지 로딩 실패 시 안전하게 대체)
       // =======================================================================
-      function createBookCoverDataUrl(opts) {
+      function createFallbackCoverDataUrl(opts) {
         var titleLines = opts.titleLines || [];
         var line1 = titleLines[0] || "";
         var line2 = titleLines[1] || "";
@@ -1152,42 +1408,6 @@
         var bgColor = opts.bgColor;
         var accentColor = opts.accentColor;
         var textColor = opts.textColor || "#1F1E1C";
-        var styleType = opts.styleType || "minimal-frame";
-
-        var decorSvg = "";
-        if (styleType === "minimal-frame") {
-          decorSvg =
-            '<rect x="22" y="22" width="196" height="316" fill="none" stroke="' +
-            accentColor +
-            '" stroke-width="1.2" opacity="0.55" />' +
-            '<line x1="38" y1="158" x2="86" y2="158" stroke="' +
-            accentColor +
-            '" stroke-width="2" />';
-        } else if (styleType === "circle-motif") {
-          decorSvg =
-            '<circle cx="120" cy="215" r="54" fill="' +
-            accentColor +
-            '" opacity="0.22" />' +
-            '<circle cx="140" cy="195" r="36" fill="none" stroke="' +
-            accentColor +
-            '" stroke-width="1.4" opacity="0.6" />';
-        } else if (styleType === "split-band") {
-          decorSvg =
-            '<rect x="0" y="228" width="240" height="84" fill="' +
-            accentColor +
-            '" opacity="0.25" />' +
-            '<line x1="28" y1="42" x2="212" y2="42" stroke="' +
-            textColor +
-            '" stroke-width="0.8" opacity="0.3" />';
-        } else {
-          decorSvg =
-            '<rect x="28" y="34" width="6" height="72" fill="' +
-            accentColor +
-            '" />' +
-            '<line x1="28" y1="298" x2="212" y2="298" stroke="' +
-            textColor +
-            '" stroke-width="0.8" opacity="0.25" />';
-        }
 
         var line2Svg = line2
           ? '<text x="34" y="114" font-family="sans-serif" font-size="21" font-weight="700" fill="' +
@@ -1199,15 +1419,12 @@
 
         var svg =
           '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 360" width="240" height="360">' +
-          '<defs><linearGradient id="spine" x1="0" y1="0" x2="1" y2="0">' +
-          '<stop offset="0%" stop-color="#000000" stop-opacity="0.16" />' +
-          '<stop offset="8%" stop-color="#000000" stop-opacity="0.03" />' +
-          '<stop offset="100%" stop-color="#000000" stop-opacity="0" />' +
-          "</linearGradient></defs>" +
           '<rect width="240" height="360" rx="4" fill="' +
           bgColor +
           '" />' +
-          decorSvg +
+          '<rect x="22" y="22" width="196" height="316" fill="none" stroke="' +
+          accentColor +
+          '" stroke-width="1.4" opacity="0.55" />' +
           '<text x="34" y="84" font-family="sans-serif" font-size="21" font-weight="700" fill="' +
           textColor +
           '" letter-spacing="-0.5">' +
@@ -1216,170 +1433,155 @@
           line2Svg +
           '<text x="34" y="142" font-family="sans-serif" font-size="12.5" font-weight="500" fill="' +
           textColor +
-          '" opacity="0.72">' +
+          '" opacity="0.78">' +
           author +
-          " 지음</text>" +
+          "</text>" +
           '<text x="34" y="324" font-family="sans-serif" font-size="11" font-weight="600" fill="' +
           textColor +
-          '" opacity="0.62" letter-spacing="0.5">' +
+          '" opacity="0.68">' +
           publisher +
           "</text>" +
-          '<rect width="240" height="360" rx="4" fill="url(#spine)" />' +
           "</svg>";
 
         return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
       }
 
       // =======================================================================
-      // 3. [SAMPLE DATA] 가상의 한국어 도서 샘플 데이터 10권
+      // 3. [SAMPLE DATA] 도서 데이터
+      //    - 완독 5권: 사용자 지정 실제 ISBN 도서 (교보문고 실측 규격 및 실제 겉표지 반영)
+      //    - 읽는 중 / 읽고 싶은 책: 화면 구성용 가상 샘플 도서
       // =======================================================================
       var SAMPLE_BOOKS = [
+        // --- 실제 ISBN 완독 도서 5권 ---
         {
-          id: "sample-book-01",
+          id: "isbn-9791173578601",
           isSampleData: true,
-          title: "빛이 머무는 오후의 서점",
-          author: "윤서연",
-          publisher: "새벽달출판",
-          category: "소설",
-          totalPages: 312,
-          currentPage: 312,
-          status: BOOK_STATUS.COMPLETED,
-          startDate: "2026-11-28",
-          completedDate: "2026-12-20",
-          isbn: "979-11-0000-001-1",
-          memo: "오래된 동네 서점을 오가는 사람들의 계절을 담담하게 그려낸 장편 소설.",
-          coverImage: createBookCoverDataUrl({
-            titleLines: ["빛이 머무는", "오후의 서점"],
-            author: "윤서연",
-            publisher: "새벽달출판",
-            bgColor: "#F2E7D8",
-            accentColor: "#9E6240",
-            textColor: "#2B211A",
-            styleType: "minimal-frame",
-          }),
-        },
-        {
-          id: "sample-book-02",
-          isSampleData: true,
-          title: "고요한 문장들의 지도",
-          author: "한도현",
-          publisher: "기록의숲",
-          category: "에세이",
-          totalPages: 248,
-          currentPage: 248,
-          status: BOOK_STATUS.COMPLETED,
-          startDate: "2026-12-01",
-          completedDate: "2026-12-08",
-          isbn: "979-11-0000-002-8",
-          memo: "매일 한 줄씩 모아둔 문장들이 어떻게 삶의 방향이 되는지에 대한 산문집.",
-          coverImage: createBookCoverDataUrl({
-            titleLines: ["고요한 문장들의", "지도"],
-            author: "한도현",
-            publisher: "기록의숲",
-            bgColor: "#2D4739",
-            accentColor: "#C8D5B9",
-            textColor: "#F5F2EB",
-            styleType: "circle-motif",
-          }),
-        },
-        {
-          id: "sample-book-03",
-          isSampleData: true,
-          title: "사유의 여백을 걷다",
-          author: "박지훈",
-          publisher: "아카이브북스",
+          title: "이향인",
+          author: "라미 카민스키",
+          publisher: "21세기북스",
           category: "인문",
-          totalPages: 364,
-          currentPage: 364,
+          totalPages: 264,
+          currentPage: 264,
           status: BOOK_STATUS.COMPLETED,
-          startDate: "2026-09-25",
-          completedDate: "2026-10-14",
-          isbn: "979-11-0000-003-5",
-          memo: "바쁜 일상 속에서 스스로 질문하는 힘을 되찾는 인문 에세이.",
-          coverImage: createBookCoverDataUrl({
-            titleLines: ["사유의 여백을", "걷다"],
-            author: "박지훈",
-            publisher: "아카이브북스",
-            bgColor: "#EAE6DF",
-            accentColor: "#46495C",
-            textColor: "#20222A",
-            styleType: "split-band",
-          }),
-        },
-        {
-          id: "sample-book-04",
-          isSampleData: true,
-          title: "작은 습관이 만드는 내일",
-          author: "김민정",
-          publisher: "브런치하우스",
-          category: "자기계발",
-          totalPages: 276,
-          currentPage: 276,
-          status: BOOK_STATUS.COMPLETED,
-          startDate: "2026-07-29",
-          completedDate: "2026-08-19",
-          isbn: "979-11-0000-004-2",
-          memo: "거창한 목표 대신 매일 15분의 루틴을 설계하는 현실적인 방법론.",
-          coverImage: createBookCoverDataUrl({
-            titleLines: ["작은 습관이", "만드는 내일"],
-            author: "김민정",
-            publisher: "브런치하우스",
-            bgColor: "#D96B43",
-            accentColor: "#FFF3E4",
+          startDate: "2026-05-03",
+          completedDate: "2026-05-18",
+          isbn: "9791173578601",
+          dimensions: { widthMm: 135, heightMm: 200, thicknessMm: 24 },
+          memo: "내향·외향을 넘어 집단보다 나 자신에게서 출발하는 '이향성'을 탐구한 책.",
+          coverImage: "https://contents.kyobobook.co.kr/sih/fit-in/300x0/pdt/9791173578601.jpg",
+          fallbackCoverImage: createFallbackCoverDataUrl({
+            titleLines: ["이향인"],
+            author: "라미 카민스키",
+            publisher: "21세기북스",
+            bgColor: "#D86D40",
+            accentColor: "#FFE2CE",
             textColor: "#FFFDF9",
-            styleType: "editorial-lines",
           }),
         },
         {
-          id: "sample-book-05",
+          id: "isbn-9791124649220",
           isSampleData: true,
-          title: "별과 알고리즘 사이의 질문들",
-          author: "최우진",
-          publisher: "미지과학",
-          category: "과학",
-          totalPages: 410,
-          currentPage: 410,
-          status: BOOK_STATUS.COMPLETED,
-          startDate: "2026-04-20",
-          completedDate: "2026-05-12",
-          isbn: "979-11-0000-005-9",
-          memo: "우주 물리학과 현대 인공지능의 접점을 알기 쉽게 풀어낸 교양 과학서.",
-          coverImage: createBookCoverDataUrl({
-            titleLines: ["별과 알고리즘", "사이의 질문들"],
-            author: "최우진",
-            publisher: "미지과학",
-            bgColor: "#1D283A",
-            accentColor: "#93B7BE",
-            textColor: "#F2F5F8",
-            styleType: "circle-motif",
-          }),
-        },
-        {
-          id: "sample-book-06",
-          isSampleData: true,
-          title: "오래된 도시의 골목 산책",
-          author: "이채원",
-          publisher: "온기출판사",
+          title: "쓰는 동안 조금씩 어른이 되었다",
+          author: "라비니야",
+          publisher: "모티브",
           category: "에세이",
-          totalPages: 224,
-          currentPage: 224,
+          totalPages: 219,
+          currentPage: 219,
           status: BOOK_STATUS.COMPLETED,
-          startDate: "2026-02-03",
-          completedDate: "2026-02-18",
-          isbn: "979-11-0000-006-6",
-          memo: "서울과 지방 소도시의 오래된 골목 풍경을 기록한 여행 산문.",
-          coverImage: createBookCoverDataUrl({
-            titleLines: ["오래된 도시의", "골목 산책"],
-            author: "이채원",
-            publisher: "온기출판사",
-            bgColor: "#E8D5B7",
-            accentColor: "#7E5A3B",
-            textColor: "#2C221B",
-            styleType: "split-band",
+          startDate: "2026-08-01",
+          completedDate: "2026-08-14",
+          isbn: "9791124649220",
+          dimensions: { widthMm: 128, heightMm: 188, thicknessMm: 20 },
+          memo: "마음속에 묻어두었던 감정을 한 줄의 기록으로 마주하며 성장하는 글쓰기 에세이.",
+          coverImage: "https://contents.kyobobook.co.kr/sih/fit-in/300x0/pdt/9791124649220.jpg",
+          fallbackCoverImage: createFallbackCoverDataUrl({
+            titleLines: ["쓰는 동안 조금씩", "어른이 되었다"],
+            author: "라비니야",
+            publisher: "모티브",
+            bgColor: "#F2ECE0",
+            accentColor: "#9F917D",
+            textColor: "#2C2823",
           }),
         },
         {
-          id: "sample-book-07",
+          id: "isbn-9788937473401",
+          isSampleData: true,
+          title: "급류",
+          author: "정대건",
+          publisher: "민음사",
+          category: "소설",
+          totalPages: 300,
+          currentPage: 300,
+          status: BOOK_STATUS.COMPLETED,
+          startDate: "2026-09-20",
+          completedDate: "2026-10-05",
+          isbn: "9788937473401",
+          dimensions: { widthMm: 136, heightMm: 196, thicknessMm: 25 },
+          memo: "열일곱에 만난 두 사람이 사랑과 상실, 상처를 통과하며 서로의 삶에 남긴 흔적.",
+          coverImage: "https://contents.kyobobook.co.kr/sih/fit-in/300x0/pdt/9788937473401.jpg",
+          fallbackCoverImage: createFallbackCoverDataUrl({
+            titleLines: ["급류"],
+            author: "정대건",
+            publisher: "민음사",
+            bgColor: "#3E77AB",
+            accentColor: "#DCEEFB",
+            textColor: "#FFFFFF",
+          }),
+        },
+        {
+          id: "isbn-9788954681155",
+          isSampleData: true,
+          title: "홍학의 자리",
+          author: "정해연",
+          publisher: "엘릭시르",
+          category: "소설",
+          totalPages: 336,
+          currentPage: 336,
+          status: BOOK_STATUS.COMPLETED,
+          startDate: "2026-11-24",
+          completedDate: "2026-12-04",
+          isbn: "9788954681155",
+          dimensions: { widthMm: 128, heightMm: 188, thicknessMm: 21 },
+          memo: "매 챕터 예상을 뒤집는 전개로 단숨에 몰입하게 만드는 한국 미스터리 스릴러.",
+          coverImage: "https://contents.kyobobook.co.kr/sih/fit-in/300x0/pdt/9788954681155.jpg",
+          fallbackCoverImage: createFallbackCoverDataUrl({
+            titleLines: ["홍학의 자리"],
+            author: "정해연",
+            publisher: "엘릭시르",
+            bgColor: "#B5252E",
+            accentColor: "#211517",
+            textColor: "#FFF5F5",
+          }),
+        },
+        {
+          id: "isbn-9791167740984",
+          isSampleData: true,
+          title: "도둑맞은 집중력",
+          author: "요한 하리",
+          publisher: "어크로스",
+          category: "인문",
+          totalPages: 464,
+          currentPage: 464,
+          status: BOOK_STATUS.COMPLETED,
+          startDate: "2026-12-07",
+          completedDate: "2026-12-21",
+          isbn: "9791167740984",
+          dimensions: { widthMm: 136, heightMm: 214, thicknessMm: 32 },
+          memo: "우리가 왜 집중하지 못하는지 개인이 아닌 환경·시스템의 관점에서 파헤친 책.",
+          coverImage: "https://contents.kyobobook.co.kr/sih/fit-in/300x0/pdt/9791167740984.jpg",
+          fallbackCoverImage: createFallbackCoverDataUrl({
+            titleLines: ["도둑맞은", "집중력"],
+            author: "요한 하리",
+            publisher: "어크로스",
+            bgColor: "#E85E25",
+            accentColor: "#1B1B19",
+            textColor: "#FFFFFF",
+          }),
+        },
+
+        // --- 읽는 중 & 읽고 싶은 책 (서재 구성용 샘플 데이터) ---
+        {
+          id: "sample-book-reading-01",
           isSampleData: true,
           title: "마음의 건축학",
           author: "정하늘",
@@ -1390,20 +1592,20 @@
           status: BOOK_STATUS.READING,
           startDate: "2026-12-12",
           completedDate: null,
-          isbn: "979-11-0000-007-3",
+          isbn: "9791100000073",
+          dimensions: { widthMm: 135, heightMm: 205, thicknessMm: 22 },
           memo: "우리가 머무는 물리적 공간이 감정에 미치는 영향을 건축학적으로 탐구.",
-          coverImage: createBookCoverDataUrl({
+          coverImage: createFallbackCoverDataUrl({
             titleLines: ["마음의", "건축학"],
             author: "정하늘",
             publisher: "사유와공간",
             bgColor: "#F4F1EA",
             accentColor: "#8C583A",
             textColor: "#1F1E1C",
-            styleType: "minimal-frame",
           }),
         },
         {
-          id: "sample-book-08",
+          id: "sample-book-reading-02",
           isSampleData: true,
           title: "겨울 바다로 가는 기차",
           author: "송유진",
@@ -1414,20 +1616,20 @@
           status: BOOK_STATUS.READING,
           startDate: "2026-12-22",
           completedDate: null,
-          isbn: "979-11-0000-008-0",
+          isbn: "9791100000080",
+          dimensions: { widthMm: 128, heightMm: 188, thicknessMm: 19 },
           memo: "연말 기차 여행에서 우연히 만난 두 인물의 짧은 동행을 그린 소설.",
-          coverImage: createBookCoverDataUrl({
+          coverImage: createFallbackCoverDataUrl({
             titleLines: ["겨울 바다로", "가는 기차"],
             author: "송유진",
             publisher: "문학산책",
             bgColor: "#425B70",
             accentColor: "#E5ECF2",
             textColor: "#F8FAFC",
-            styleType: "editorial-lines",
           }),
         },
         {
-          id: "sample-book-09",
+          id: "sample-book-want-01",
           isSampleData: true,
           title: "단순한 삶의 디자인",
           author: "강태오",
@@ -1438,20 +1640,20 @@
           status: BOOK_STATUS.WANT,
           startDate: null,
           completedDate: null,
-          isbn: "979-11-0000-009-7",
+          isbn: "9791100000097",
+          dimensions: { widthMm: 140, heightMm: 210, thicknessMm: 18 },
           memo: "덜어냄의 미학을 일상과 디지털 도구에 적용하는 디자이너의 노트.",
-          coverImage: createBookCoverDataUrl({
+          coverImage: createFallbackCoverDataUrl({
             titleLines: ["단순한 삶의", "디자인"],
             author: "강태오",
             publisher: "스튜디오노트",
             bgColor: "#DFDBD2",
             accentColor: "#262626",
             textColor: "#1C1C1C",
-            styleType: "circle-motif",
           }),
         },
         {
-          id: "sample-book-10",
+          id: "sample-book-want-02",
           isSampleData: true,
           title: "시간을 기록하는 기술",
           author: "오세린",
@@ -1462,16 +1664,16 @@
           status: BOOK_STATUS.WANT,
           startDate: null,
           completedDate: null,
-          isbn: "979-11-0000-010-3",
+          isbn: "9791100000103",
+          dimensions: { widthMm: 135, heightMm: 200, thicknessMm: 21 },
           memo: "독서 노트와 개인 아카이브를 오래 지속 가능하게 관리하는 방법.",
-          coverImage: createBookCoverDataUrl({
+          coverImage: createFallbackCoverDataUrl({
             titleLines: ["시간을 기록하는", "기술"],
             author: "오세린",
             publisher: "아카이브북스",
             bgColor: "#6B4F4B",
             accentColor: "#EED6C4",
             textColor: "#FAF3EE",
-            styleType: "minimal-frame",
           }),
         },
       ];
@@ -1510,6 +1712,11 @@
         var mm = String(parsed.month).padStart(2, "0");
         var dd = String(parsed.day).padStart(2, "0");
         return parsed.year + "." + mm + "." + dd;
+      }
+
+      function formatDimensions(dim) {
+        if (!dim) return "-";
+        return dim.widthMm + " × " + dim.heightMm + " × " + dim.thicknessMm + " mm";
       }
 
       function calculateReadingStats(books, targetYear, targetMonth) {
@@ -1590,6 +1797,13 @@
         }
       }
 
+      function handleCoverImgError(e, book) {
+        if (book && book.fallbackCoverImage && e.currentTarget.src !== book.fallbackCoverImage) {
+          e.currentTarget.onerror = null;
+          e.currentTarget.src = book.fallbackCoverImage;
+        }
+      }
+
       // =======================================================================
       // 6. UI 컴포넌트
       // =======================================================================
@@ -1660,6 +1874,9 @@
                 className: "modal-cover",
                 src: book.coverImage,
                 alt: book.title + " 표지",
+                onError: function (e) {
+                  handleCoverImgError(e, book);
+                },
               }),
               h(
                 "div",
@@ -1687,6 +1904,16 @@
                       "span",
                       { className: "notion-prop-val" },
                       book.totalPages.toLocaleString() + "쪽"
+                    )
+                  ),
+                  h(
+                    "div",
+                    { className: "notion-prop-row" },
+                    h("span", { className: "notion-prop-key" }, "판형 / 크기"),
+                    h(
+                      "span",
+                      { className: "notion-prop-val" },
+                      formatDimensions(book.dimensions)
                     )
                   ),
                   h(
@@ -1724,8 +1951,7 @@
                 h(
                   "p",
                   { className: "modal-future-note" },
-                  (book.isSampleData ? "※ 화면 확인용 샘플 도서 정보입니다. " : "") +
-                    "추후 수정·삭제 및 ISBN 검색 기능이 연결될 영역입니다."
+                  "추후 수정·삭제 및 ISBN 자동 조회 기능이 확장될 영역입니다."
                 )
               )
             )
@@ -1734,7 +1960,275 @@
       }
 
       // =======================================================================
-      // 7. 메인 화면 (대시보드)
+      // 7. 나의 책장 컴포넌트 (실제 책 표지를 1/3가량씩 포개어 다수의 책 진열)
+      // =======================================================================
+      function YearlyBookshelf(props) {
+        var books = props.books;
+        var currentYear = props.currentYear;
+        var onSelectBook = props.onSelectBook;
+
+        var isMobileState = useState(
+          typeof window !== "undefined" ? window.innerWidth <= 640 : false
+        );
+        var isMobile = isMobileState[0];
+        var setIsMobile = isMobileState[1];
+
+        useEffect(function () {
+          var onResize = function () {
+            setIsMobile(window.innerWidth <= 640);
+          };
+          window.addEventListener("resize", onResize);
+          return function () {
+            window.removeEventListener("resize", onResize);
+          };
+        }, []);
+
+        // 올해 완독한 책만 모으기 (완독일 순 정렬)
+        var yearlyCompletedBooks = useMemo(
+          function () {
+            return books
+              .filter(function (book) {
+                if (book.status !== BOOK_STATUS.COMPLETED || !book.completedDate) {
+                  return false;
+                }
+                var parsed = parseDateParts(book.completedDate);
+                return parsed && parsed.year === currentYear;
+              })
+              .slice()
+              .sort(function (a, b) {
+                return a.completedDate > b.completedDate ? 1 : -1;
+              });
+          },
+          [books, currentYear]
+        );
+
+        var totalPages = useMemo(
+          function () {
+            return yearlyCompletedBooks.reduce(function (sum, b) {
+              return sum + (Number(b.totalPages) || 0);
+            }, 0);
+          },
+          [yearlyCompletedBooks]
+        );
+
+        // 가장 두꺼운 책 찾기 (하단 안내 문구용)
+        var thickestBook = useMemo(
+          function () {
+            if (yearlyCompletedBooks.length === 0) return null;
+            return yearlyCompletedBooks.reduce(function (best, cur) {
+              var curThick =
+                (cur.dimensions && cur.dimensions.thicknessMm) ||
+                Math.round((Number(cur.totalPages) || 0) / 14);
+              var bestThick =
+                (best.dimensions && best.dimensions.thicknessMm) ||
+                Math.round((Number(best.totalPages) || 0) / 14);
+              if (curThick !== bestThick) {
+                return curThick > bestThick ? cur : best;
+              }
+              return (Number(cur.totalPages) || 0) > (Number(best.totalPages) || 0)
+                ? cur
+                : best;
+            }, yearlyCompletedBooks[0]);
+          },
+          [yearlyCompletedBooks]
+        );
+
+        // 선반 한 단에 들어갈 책 수 (모바일 최대 5권, PC 최대 12권씩 포개어 배치)
+        var shelfRows = useMemo(
+          function () {
+            if (yearlyCompletedBooks.length === 0) return [];
+            var perRow = isMobile ? 5 : 12;
+            var rows = [];
+            for (var i = 0; i < yearlyCompletedBooks.length; i += perRow) {
+              rows.push({
+                books: yearlyCompletedBooks.slice(i, i + perRow),
+                showBookend: false,
+              });
+            }
+            if (rows.length > 0) {
+              rows[rows.length - 1].showBookend = true;
+            }
+            return rows;
+          },
+          [yearlyCompletedBooks, isMobile]
+        );
+
+        // 실측 mm -> 화면 px 변환 비율 & 표지 겹침 비율 (약 58% 겹쳐서 앞표지 ~1/3+ 노출)
+        var sizeScale = isMobile ? 0.64 : 0.84;
+        var overlapRatio = 0.58;
+
+        return h(
+          "section",
+          { className: "bookshelf-card", "aria-label": currentYear + "년 나의 책장" },
+          h(
+            "div",
+            { className: "shelf-summary-top" },
+            h("span", null, currentYear + "년의 책장"),
+            h("span", null, "올해 완독한 책 겉표지 모음")
+          ),
+
+          h(
+            "div",
+            { className: "shelf-headline" },
+            h(
+              "div",
+              { className: "shelf-big-count" },
+              h("span", { className: "shelf-count-num" }, yearlyCompletedBooks.length),
+              h("span", { className: "shelf-count-unit" }, "권")
+            ),
+            h(
+              "div",
+              { className: "shelf-headline-copy" },
+              h("div", null, currentYear + "년에 다 읽은 책"),
+              h(
+                "div",
+                null,
+                "합쳐서 ",
+                h("strong", null, totalPages.toLocaleString() + "쪽"),
+                "을 읽었어요."
+              )
+            )
+          ),
+
+          // 책장 프레임 본체
+          h(
+            "div",
+            { className: "shelf-cabinet" },
+            yearlyCompletedBooks.length === 0
+              ? h(
+                  "div",
+                  null,
+                  h(
+                    "div",
+                    { className: "shelf-tier" },
+                    h(
+                      "div",
+                      { className: "shelf-empty-box" },
+                      currentYear + "년에 완독한 책이 아직 없습니다."
+                    )
+                  ),
+                  h(
+                    "div",
+                    { className: "shelf-plank" },
+                    h("span", { className: "shelf-plaque" }, currentYear + " · 완독 · 0권")
+                  )
+                )
+              : shelfRows.map(function (row, rowIdx) {
+                  var isLastRow = rowIdx === shelfRows.length - 1;
+                  return h(
+                    "div",
+                    { key: "shelf-row-" + rowIdx, className: "shelf-tier-wrap" },
+                    h(
+                      "div",
+                      { className: "shelf-tier" },
+                      h(
+                        "div",
+                        { className: "shelf-row-items" },
+                        row.books.map(function (book, idx) {
+                          var dim = book.dimensions || {
+                            widthMm: 132,
+                            heightMm: 195,
+                            thicknessMm: 22,
+                          };
+                          var coverW = Math.round(dim.widthMm * sizeScale);
+                          var coverH = Math.round(dim.heightMm * sizeScale);
+                          var marginLeft =
+                            idx === 0 ? 0 : -Math.round(coverW * overlapRatio);
+
+                          return h(
+                            "article",
+                            {
+                              key: book.id,
+                              role: "button",
+                              tabIndex: 0,
+                              title:
+                                book.title +
+                                " · " +
+                                formatDimensions(dim) +
+                                " (" +
+                                book.totalPages +
+                                "쪽)",
+                              className: "shelf-overlap-book",
+                              style: {
+                                marginLeft: marginLeft + "px",
+                                zIndex: idx + 1,
+                              },
+                              onClick: function () {
+                                onSelectBook(book);
+                              },
+                              onKeyDown: function (e) {
+                                handleCardKeyDown(e, function () {
+                                  onSelectBook(book);
+                                });
+                              },
+                            },
+                            h("img", {
+                              className: "shelf-overlap-img",
+                              src: book.coverImage,
+                              alt: book.title + " 표지",
+                              style: {
+                                width: coverW + "px",
+                                height: coverH + "px",
+                              },
+                              onError: function (e) {
+                                handleCoverImgError(e, book);
+                              },
+                            })
+                          );
+                        }),
+
+                        // 연도 북엔드 소품
+                        row.showBookend
+                          ? h(
+                              "div",
+                              { className: "shelf-bookend", "aria-hidden": "true" },
+                              h(
+                                "div",
+                                { className: "bookend-body" },
+                                h("span", { className: "bookend-tag" }, currentYear)
+                              )
+                            )
+                          : null
+                      )
+                    ),
+                    h(
+                      "div",
+                      { className: "shelf-plank" },
+                      isLastRow
+                        ? h(
+                            "span",
+                            { className: "shelf-plaque" },
+                            currentYear + " · 완독 · " + yearlyCompletedBooks.length + "권"
+                          )
+                        : null
+                    )
+                  );
+                })
+          ),
+
+          thickestBook
+            ? h(
+                "div",
+                { className: "shelf-footer-caption" },
+                h(
+                  "span",
+                  null,
+                  "가장 두꺼운 책은 ",
+                  h("strong", null, "『" + thickestBook.title + "』"),
+                  " (" +
+                    thickestBook.totalPages.toLocaleString() +
+                    "쪽 · 두께 " +
+                    (thickestBook.dimensions ? thickestBook.dimensions.thicknessMm + "mm" : "-") +
+                    ")이에요."
+                ),
+                h("span", { className: "section-sub" }, "책을 누르면 전체 표지와 상세 정보를 볼 수 있어요")
+              )
+            : null
+        );
+      }
+
+      // =======================================================================
+      // 8. 메인 화면 (대시보드)
       // =======================================================================
       function DashboardView(props) {
         var books = props.books;
@@ -1786,7 +2280,7 @@
               "span",
               { className: "sample-pill" },
               h("span", { className: "sample-dot" }),
-              "샘플 도서 " + books.length + "권 기준 자동 계산"
+              "등록 도서 " + books.length + "권 기준 자동 계산"
             )
           ),
 
@@ -1982,6 +2476,9 @@
                                 className: "mini-cover",
                                 src: book.coverImage,
                                 alt: book.title + " 표지",
+                                onError: function (e) {
+                                  handleCoverImgError(e, book);
+                                },
                               }),
                               h(
                                 "div",
@@ -2078,6 +2575,9 @@
                         className: "reading-cover",
                         src: book.coverImage,
                         alt: book.title + " 표지",
+                        onError: function (e) {
+                          handleCoverImgError(e, book);
+                        },
                       }),
                       h(
                         "div",
@@ -2180,6 +2680,9 @@
                       className: "book-cover-img",
                       src: book.coverImage,
                       alt: book.title + " 표지",
+                      onError: function (e) {
+                        handleCoverImgError(e, book);
+                      },
                     })
                   ),
                   h("h3", { className: "book-card-title" }, book.title),
@@ -2198,10 +2701,11 @@
       }
 
       // =======================================================================
-      // 8. 나의 서재 화면
+      // 9. 나의 서재 화면 (최상단: 겉표지 1/3 포갠 완독 책장 + 하단: 도서 목록)
       // =======================================================================
       function LibraryView(props) {
         var books = props.books;
+        var currentYear = props.currentYear;
         var initialStatus = props.initialStatus;
         var onSelectBook = props.onSelectBook;
 
@@ -2302,9 +2806,28 @@
               h(
                 "p",
                 { className: "page-desc" },
-                "내가 읽고, 읽고 싶고, 완독한 책들을 한곳에서 모아볼 수 있습니다."
+                "올해 완독한 책을 실제 겉표지 책장으로 모아보고, 모든 도서를 탐색할 수 있습니다."
               )
             ),
+            h(
+              "span",
+              { className: "section-sub" },
+              "전체 도서 " + books.length + "권"
+            )
+          ),
+
+          // ★ 나의 서재 최상단: 올해 완독한 책장 (겉표지 포개기)
+          h(YearlyBookshelf, {
+            books: books,
+            currentYear: currentYear,
+            onSelectBook: onSelectBook,
+          }),
+
+          // 도서 목록 검색/필터 섹션
+          h(
+            "div",
+            { className: "section-header", style: { marginTop: "8px" } },
+            h("h2", { className: "section-title" }, "도서 목록"),
             h(
               "span",
               { className: "section-sub" },
@@ -2469,6 +2992,9 @@
                         className: "book-cover-img",
                         src: book.coverImage,
                         alt: book.title + " 표지",
+                        onError: function (e) {
+                          handleCoverImgError(e, book);
+                        },
                       })
                     ),
                     h(
@@ -2500,7 +3026,7 @@
       }
 
       // =======================================================================
-      // 9. 최상위 App 컴포넌트
+      // 10. 최상위 App 컴포넌트
       // =======================================================================
       function App() {
         var pageState = useState("home");
@@ -2634,6 +3160,7 @@
                 })
               : h(LibraryView, {
                   books: books,
+                  currentYear: currentYear,
                   initialStatus: libraryInitialStatus,
                   onSelectBook: setSelectedBook,
                 })
@@ -2645,7 +3172,7 @@
             h(
               "span",
               null,
-              "샘플 데이터 기반 동작 중 · 추후 DB 및 ISBN 검색 확장 가능"
+              "실물 표지 책장 적용 · 추후 DB 및 ISBN 자동 검색 확장 가능"
             )
           ),
           h(BookDetailModal, {
